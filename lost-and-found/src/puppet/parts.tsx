@@ -37,7 +37,7 @@ export const Arm: React.FC<{pose: Pose; side: -1 | 1; c: ArmColors; hold?: React
             <Paper d="M-58 -9 Q-50 -31 -18 -34 L24 -28 Q46 -20 45 6 Q44 27 20 29 L-42 28 Q-62 22 -58 -9Z" fill={c.mitten ?? c.skin} />
             <path d="M-54 3 L-28 1 M-51 15 L-24 14" stroke="#2a1830" strokeOpacity={0.28} strokeWidth={4} strokeLinecap="round" />
             <Paper d="M-26 -30 Q-52 -54 -60 -40 Q-62 -26 -34 -13Z" fill={c.mitten ?? c.skin} />
-            {pose.point > 0.01 && <Paper d={`M-46 -14 L${-52 - 62 * pose.point} -12 Q${-64 - 62 * pose.point} 0 ${-52 - 62 * pose.point} 11 L-44 12Z`} fill={c.mitten ?? c.skin} />}
+            {side > 0 && pose.point > 0.01 && <Paper d={`M-46 -14 L${-52 - 62 * pose.point} -12 Q${-64 - 62 * pose.point} 0 ${-52 - 62 * pose.point} 11 L-44 12Z`} fill={c.mitten ?? c.skin} />}
             {ring && (
               <Lift h={3}>
                 <Paper d="M-14 -20 L-78 -17 Q-94 -4 -78 9 L-14 12Z" fill={c.mitten ?? c.skin} edge={0.3} />

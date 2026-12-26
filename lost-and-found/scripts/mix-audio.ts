@@ -45,7 +45,7 @@ let level = 0;
 const out = voice.map((v, i) => {
   const a = Math.abs(v);
   level += (a > level ? 0.004 : 0.00006) * (a - level);
-  return 0.92 * Math.tanh(1.9 * v + 1.9 * fx[i] * (1 - 0.55 * Math.min(1, level * 9)));
+  return 0.82 * Math.tanh(1.9 * v + 1.9 * fx[i] * (1 - 0.55 * Math.min(1, level * 9)));
 });
 writeWav(`public/${ep}.wav`, out, SR);
 console.log(`${ep}: ${duration.toFixed(1)}s`);
