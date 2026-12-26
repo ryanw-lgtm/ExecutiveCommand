@@ -36,7 +36,7 @@ export const Captions: React.FC<{lines: TimedLine[]; t: number; y: number}> = ({
   while (i < chunks.length - 1 && u >= chunks[i + 1][0].start - 0.04) i++;
   const chunk = chunks[i];
   const next = lines[lines.indexOf(line) + 1];
-  if (u > chunk[chunk.length - 1].end + 0.45 && (i === chunks.length - 1) && !(next && next.start - t < 0.1)) return null;
+  if (u > chunk[chunk.length - 1].end + 0.45 && (i === chunks.length - 1) && !(next && next.start - t < 0.35)) return null; // no blink between two close lines
   const chars = chunk.map((w) => w.w).join(' ').length;
   const size = Math.min(98, 760 / (chars * 0.47 + 0.4));
   const pop = Math.min(1, 0.86 + (u - chunk[0].start + 0.04) * 1.6);

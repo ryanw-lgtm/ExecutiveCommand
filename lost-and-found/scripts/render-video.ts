@@ -18,7 +18,10 @@ const total = composition.durationInFrames;
 const SIZE = 120;
 const parts = Array.from({length: Math.ceil(total / SIZE)}, (_, i) => [i * SIZE, Math.min(total, (i + 1) * SIZE) - 1] as [number, number]);
 const files: string[] = [];
+// ONLY=8 renders just that piece and leaves it in the parts folder, for scripts/patch.sh.
+const only = process.env.ONLY;
 for (const [i, frameRange] of parts.entries()) {
+  if (only && i !== Number(only)) continue;
   const file = `${dir}/${String(i).padStart(3, '0')}.mp4`;
   for (let attempt = 1; !(process.env.RESUME && fs.existsSync(file)); attempt++) {
     try {
@@ -32,6 +35,7 @@ for (const [i, frameRange] of parts.entries()) {
   }
   files.push(file);
 }
+if (only) process.exit(0);
 fs.writeFileSync(`${dir}/list.txt`, files.map((f) => `file '${process.cwd()}/${f}'`).join('\n'));
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${dir}/list.txt`, '-c', 'copy', out]);
 fs.rmSync(dir, {recursive: true, force: true});

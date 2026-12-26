@@ -1,20 +1,26 @@
 # Good morning
 
-**Not final yet:** Episodes 1 to 6 are done or being re-rendered, 7 to 10 are in the render queue. This line goes away when everything is finished.
+All ten episodes are finished, with real voices, sound, captions and a cover each.
 
 ## What's finished
 
-| Ep | Title | Length | State |
-|---|---|---|---|
-| 1 | see `POSTING.md` | 71 s | Rendered once, being re-rendered with two fixes |
-| 2 | | 81 s | Rendered once, being re-rendered with one fix |
-| 3 | | 66 s | Finished, sent to the chat |
-| 4 | | 69 s | Finished, sent to the chat |
-| 5 | | 66 s | Finished, sent to the chat |
-| 6 | | 73 s | Finished, sent to the chat |
-| 7 to 10 | | 66 to 69 s | Waiting to render |
+| Ep | Title | Length |
+|---|---|---|
+| 1 | Lost & Found, Ep 1: The Red Boot | 71 s |
+| 2 | The Wedding Ring | 81 s |
+| 3 | The Hearing Aid | 66 s |
+| 4 | June's Badge | 69 s |
+| 5 | Nothing | 66 s |
+| 6 | Thirty-One Tickets | 73 s |
+| 7 | Gary | 66 s |
+| 8 | Walt's Mug | 66 s |
+| 9 | The Pocket Watch | 66 s |
+| 10 | The Pen | 69 s |
 
-**Save the videos and covers from the chat.** They are too big for the repo, and the cloud machine that made them gets wiped.
+Every file is 1080x1920 at 30 frames a second, about -14 LUFS, with peaks under -1 dB. I looked at stills from all of them
+and scanned every frame for flickers. Nothing on the list is unfinished.
+
+**Save the videos and covers from the chat.** Episode 7 was sent twice: keep the second one, which fixes a caption that blinked. They are too big for the repo, and the cloud machine that made them gets wiped.
 Everything needed to rebuild them (scripts, shot lists, voices, code) is pushed. To rebuild one: `scripts/render.sh s1e04 final`.
 
 Titles, captions, hashtags and pinned comments: `POSTING.md`. Nothing has been posted anywhere, and nothing was paid for.
