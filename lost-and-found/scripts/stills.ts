@@ -23,7 +23,7 @@ const dir = `out/.stills-${id}`;
 fs.rmSync(dir, {recursive: true, force: true});
 fs.mkdirSync(dir, {recursive: true});
 let next = 0;
-await Promise.all(Array.from({length: Number(process.env.JOBS ?? 3)}, async () => {
+await Promise.all(Array.from({length: Number(process.env.JOBS ?? 2)}, async () => {
   while (next < times.length) {
     const i = next++;
     for (let k = 0; ; k++) {

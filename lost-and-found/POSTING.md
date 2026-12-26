@@ -5,14 +5,14 @@ ends on a question the next one answers. Covers are in the same delivery as the 
 
 | Ep | Title | Caption | Hashtags | Pinned comment |
 |---|---|---|---|---|
-| 1 | Lost & Found, Ep 1: The Boot | Every night I get items nobody has lost yet. | #animation #storytime #papercutout #mystery #lostandfound | You see a stranger's number, and helping costs half of yours. Do you say something? |
-| 2 | Ep 2: Three Rings | Three people. One leak. Four minutes. | #animation #mystery #storytime #series #lostandfound | You can only wake one of them. How do you pick? |
-| 3 | Ep 3: What Did You Do With It? | I tried throwing one away. Don't. | #animation #mystery #storytime #series #lostandfound | What would you have done with the hearing aid? |
+| 1 | Lost & Found, Ep 1: The Red Boot | Every night I get items nobody has lost yet. | #animation #storytime #papercutout #mystery #lostandfound | You see a stranger's number, and helping costs half of yours. Do you say something? |
+| 2 | Ep 2: The Wedding Ring | Three people. One leak. Four minutes. | #animation #mystery #storytime #series #lostandfound | You can only wake one of them. How do you pick? |
+| 3 | Ep 3: The Hearing Aid | I tried throwing one away. Don't. | #animation #mystery #storytime #series #lostandfound | What would you have done with the hearing aid? |
 | 4 | Ep 4: June's Badge | She figured it out. She also drives the bus. | #animation #mystery #storytime #series #lostandfound | June asked a question. What should Dell say? |
-| 5 | Ep 5: Nothing | First night in thirty years with nothing on the counter. That's worse. | #animation #mystery #storytime #series #lostandfound | Thirty-one tickets. Who do you save first? |
+| 5 | Ep 5: Nothing | First night in eleven years with nothing on the shelf. That's worse. | #animation #mystery #storytime #series #lostandfound | Thirty-one tickets. Who do you save first? |
 | 6 | Ep 6: Thirty-One Tickets | Turns out you can just tell people. | #animation #mystery #storytime #series #lostandfound | A stranger tells you to get off the bus. Do you? |
 | 7 | Ep 7: Gary | He's a good dog. I'm not discussing it. | #animation #mystery #dogsoftiktok #series #lostandfound | Should Dell have locked the door? |
-| 8 | Ep 8: Walt's Mug | A man who vanished in 1987 made me coffee. | #animation #mystery #storytime #series #lostandfound | What does the Man in the Gray Coat want? |
+| 8 | Ep 8: Walt's Mug | A man who vanished twenty years ago made me coffee. | #animation #mystery #storytime #series #lostandfound | What does the Man in the Gray Coat want? |
 | 9 | Ep 9: The Pocket Watch | He offered to fix everything. That was the problem. | #animation #mystery #storytime #series #lostandfound | Tomorrow's item is Dell's own keys. Who saves Dell? |
 | 10 | Ep 10: The Pen | Somebody has to write the tags. | #animation #mystery #storytime #series #lostandfound | Who should walk in next? |
 

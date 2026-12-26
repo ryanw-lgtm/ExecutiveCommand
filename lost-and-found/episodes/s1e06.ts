@@ -3,12 +3,12 @@ const steps = ['750', '375', '187', '93', '46', '23', '11', '5', '2', '1', '0'];
 const T = (h: string, to: string, at: any) => [h, 'HOURS', {at, unit: 'DAYS', to, spin: 0.9}];
 const riders = (faces: string, tag: boolean) => [
   ['cal', 309, 610, {key: 'x', row: 0, scale: 0.42, face: faces, dim: 0.75}], ['nora', 609, 610, {key: 'x', row: 0, scale: 0.42, face: faces, dim: 0.75}],
-  ['theo', 234, 750, {row: 1, scale: 0.6, face: faces, ...(tag && {tag: ['2', 'HOURS']})}], ['otishat', 684, 750, {row: 1, scale: 0.6, face: faces, ...(tag && {tag: ['2', 'HOURS']})}],
+  ['theo', 234, 750, {row: 1, scale: 0.6, face: faces}], ['otishat', 684, 750, {row: 1, scale: 0.6, face: faces}],
   ['vera', 129, 960, {row: 2, scale: 0.84, face: faces, ...(tag && {tag: ['2', 'HOURS']})}], ['hank', 789, 960, {row: 2, scale: 0.84, face: faces, ...(tag && {tag: ['2', 'HOURS']})}]];
 export default {
   title: 'Thirty-One Tickets', ambience: 'wind',
   shots: [
-    {id: '1', set: 'void', music: 'tense', lead: 0.15, min: 4.4, tail: 0.6, lines: ['a1'], camera: [[0, 459, 760, 2.1], ['end', 459, 760, 2.45]], actors: [['none', 459, 580, {tag: ['750', 'DAYS', ...steps.slice(1).map((to, i) => ({at: +(0.35 + i * 0.36).toFixed(2), to, spin: 0.3}))]}]], sounds: [...steps.slice(1).map((_, i) => [+(0.6 + i * 0.36).toFixed(2), 'thump', 0.35 + i * 0.05]), [4.05, 'toll', 1.3]]},
+    {id: '1', set: 'void', music: 'tense', lead: 0.15, min: 4.4, tail: 0.6, lines: ['a1'], camera: [[0, 459, 760, 1.95], ['end', 459, 760, 2.25]], actors: [['none', 459, 580, {tag: ['750', 'DAYS', ...steps.slice(1).map((to, i) => ({at: +(0.35 + i * 0.36).toFixed(2), to, spin: 0.3}))]}]], sounds: [...steps.slice(1).map((_, i) => [+(0.6 + i * 0.36).toFixed(2), 'thump', 0.35 + i * 0.05]), [4.05, 'toll', 1.3]]},
     {id: '2', set: 'lane', music: 'odd', bus: {x: 60, parked: true, people: 6, door: [[0, 1]]}, lead: 0.15, tail: 0.2, lines: ['b1', 'b2+0.15'], camera: [[0, 700, 1000, 0.85], ['b2:That', 520, 1040, 1.05], ['end', 520, 1050, 1.12]], actors: [['none', 546, 890, {key: '1', scale: 0.42, tag: ['2', 'HOURS']}], ['none', 742, 890, {key: '2', scale: 0.42, tag: ['2', 'HOURS']}], ['none', 938, 890, {key: '3', scale: 0.42, tag: ['2', 'HOURS']}], ['none', 1134, 890, {key: '4', scale: 0.42, tag: ['2', 'HOURS']}]], sounds: [[0, 'engine', 0.9, 7]]},
     {id: '3', set: 'counter', lead: 0.2, tail: 0.35, lines: ['c1'], camera: [[0, 460, 800, 1.2], ['end', 460, 795, 1.28]], actors: [['dell', 460, 850, {holdR: 'tickets', pose: 'counterHold', face: 'deadpan'}]]},
     {id: '3b', set: 'lobby', counter: true, lead: 0.2, tail: 0.1, lines: ['c2', 'c3+0.45'], camera: [[0, 459, 790, 1.2], ['c3:How', 459, 780, 1.4], ['end', 459, 780, 1.45]], actors: [['june', 459, 800, {badge: true, holdR: 'keys', pose: [[0, 'rest'], ['c3:How', 'tiltL']], face: [[0, 'smirk'], ['c3:How', 'worried']]}]]},

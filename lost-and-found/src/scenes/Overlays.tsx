@@ -35,7 +35,7 @@ export const Choice: React.FC<{c: {at: number; a: string; b: string; second: any
   );
 };
 
-export const Banner: React.FC<{text: string; u: number; y?: number}> = ({text, u, y = 400}) =>
+export const Banner: React.FC<{text: string; u: number; y?: number}> = ({text, u, y = 1375}) =>
   u < 0 ? null : (
     <g transform={`translate(459 ${y}) rotate(-2) scale(${Math.max(0.01, easeBack(u / 0.28))})`}>
       <Lift h={16}>

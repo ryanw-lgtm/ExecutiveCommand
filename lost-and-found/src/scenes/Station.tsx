@@ -72,7 +72,7 @@ export const Wall: React.FC = () => (
 /** Walt's mug. On the shelf since the first episode. */
 const ShelfMug: React.FC = () => <Lift h={5} transform="translate(902 1056) scale(.36)"><path d="M74 -144 Q138 -146 134 -92 Q130 -44 68 -48" stroke="#ded5c2" strokeWidth={24} fill="none" /><Paper d="M-84 -180 L84 -180 L76 0 L-76 0Z" fill="#f4ecdb" edge={0.4} /><text y={-48} textAnchor="middle" fontFamily="Alfa Slab One" fontSize={116} fill="#3f6b58">W</text></Lift>;
 
-export const Shelves: React.FC<{bare?: boolean}> = ({bare}) => bare ? <g><Shelf y={542} /><Shelf y={800} /><Shelf y={1056} /><ShelfMug /></g> : (
+export const Shelves: React.FC<{bare?: boolean; noMug?: boolean}> = ({bare, noMug}) => bare ? <g><Shelf y={542} /><Shelf y={800} /><Shelf y={1056} /><ShelfMug /></g> : (
   <g>
     {/* top shelf: suitcase and hat */}
     <Lift h={8}>
@@ -105,7 +105,7 @@ export const Shelves: React.FC<{bare?: boolean}> = ({bare}) => bare ? <g><Shelf 
       <path d="M864 876 L868 846" stroke="#d9b77c" strokeWidth={8} strokeLinecap="round" />
     </Lift>
     <Lift h={8}><Paper d={round(960, 944, 164, 114, 20)} fill="#45685c" /><Paper d={rect(1020, 984, 44, 26)} fill="#c79648" /></Lift>
-    <ShelfMug />
+    {!noMug && <ShelfMug />}
     <Shelf y={1056} />
   </g>
 );

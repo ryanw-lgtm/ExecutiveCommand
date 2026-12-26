@@ -52,7 +52,7 @@ export const Keys: React.FC<{swing?: number}> = ({swing = 0}) => (
     <g transform={`translate(-26 50) rotate(${44 + swing * 0.6})`}><Paper d={round(-26, 6, 52, 84, 8)} fill="#3f6b58" /><T y={62} s={30} c="#fff0c4">L&amp;F</T></g></Lift>
 );
 export const Glove: React.FC = () => (
-  <g><path d={oval(0, 0, 110, 13)} fill="#241a30" opacity={0.3} /><Lift h={8}><Paper d="M-70 -20 L-74 -120 Q-76 -148 -56 -148 Q-40 -148 -38 -122 L-36 -190 Q-34 -212 -16 -212 Q0 -212 0 -190 L2 -204 Q4 -224 22 -222 Q38 -220 38 -200 L38 -182 Q42 -200 58 -196 Q74 -192 72 -170 L66 -20Z" fill="#c8843f" /><Paper d={rect(-76, -44, 148, 44)} fill="#8c5526" /></Lift></g>
+  <g><path d={oval(0, 0, 110, 13)} fill="#241a30" opacity={0.3} /><Lift h={8}><Paper d="M-70 -20 L-74 -120 Q-76 -148 -56 -148 Q-40 -148 -38 -122 L-36 -190 Q-34 -212 -16 -212 Q0 -212 0 -190 L2 -204 Q4 -224 22 -222 Q38 -220 38 -200 L38 -182 Q42 -200 58 -196 Q74 -192 72 -170 L66 -20Z" fill="#3e8f93" /><Paper d={rect(-76, -44, 148, 44)} fill="#8c5526" /></Lift></g>
 );
 export const Hat: React.FC = () => (
   <Lift h={8}><Paper d="M-90 -20 Q-94 -116 0 -122 Q94 -116 90 -20Z" fill="#a34a34" /><Paper d="M-136 -14 Q0 -52 136 -14 Q126 8 0 -6 Q-126 8 -136 -14Z" fill="#b8573f" /></Lift>

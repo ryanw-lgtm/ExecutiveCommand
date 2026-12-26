@@ -4,9 +4,9 @@ import {SnowField} from './Lobby.tsx';
 import {pine, Shelves, Wall} from './Station.tsx';
 
 /** The counter from close up, shelves out of focus behind. */
-export const Tabletop: React.FC<{bare?: boolean}> = ({bare}) => (
+export const Tabletop: React.FC<{bare?: boolean; noMug?: boolean}> = ({bare, noMug}) => (
   <g>
-    <g style={{filter: 'blur(9px)'}} transform="translate(-140 -130) scale(1.15)"><Wall /><Shelves bare={bare} /></g>
+    <g style={{filter: 'blur(9px)'}} transform="translate(-140 -130) scale(1.15)"><Wall /><Shelves bare={bare} noMug={noMug} /></g>
     <Lift h={-14}><Paper d={rect(-600, 1000, 2400, 480)} fill="#c68b56" /></Lift>
     {[1050, 1120, 1210, 1330].map((y, i) => <path key={y} d={`M-600 ${y} L1800 ${y - 8 + i * 4}`} stroke="#a66f42" strokeWidth={5} opacity={0.5} />)}
     <Lift h={14}><Paper d={rect(-600, 1470, 2400, 60)} fill="#dba56b" edge={0.35} /></Lift>

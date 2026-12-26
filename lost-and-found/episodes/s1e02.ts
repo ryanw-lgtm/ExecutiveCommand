@@ -44,6 +44,6 @@ export default {
     {id: '12', set: 'lobby', music: 'dread', signOff: {t: -1}, clock: {h: 2, m: 6}, lead: 1.3, tail: 0.3, lines: ['l1'], door: [[0.1, 1]], camera: [[0, -500, 980, 0.95], ['l1:Good', -500, 900, 1.25], ['end', -500, 900, 1.4]],
       actors: [['graycoat', -500, 910, {full: true, scale: 0.86, pose: 'rest', face: [[0, 'blank'], ['l1:Anything', 'polite']]}]], sounds: [[0.05, 'door'], [0.1, 'gust', 1.3]]},
     {id: '13', set: 'lobby', signOff: {t: -1}, door: [[-1, 1]], lead: 0.35, tail: 2.8, lines: ['l2'], camera: [[0, -500, 1010, 1.7], ['end', -500, 990, 1.9]],
-      actors: [['graycoat', -500, 910, {full: true, scale: 0.86, pose: 'rest', face: 'polite', tag: ['0', 'DAYS', {appear: 0.15}]}]], banner: {text: 'HOW IS HE WALKING?', at: 'l2.end+0.5', y: 1330}, sounds: [[0.15, 'thump'], ['l2:zero.', 'clack', 1.5], ['l2.end+0.5', 'toll']]},
+      actors: [['graycoat', -500, 910, {full: true, scale: 0.86, pose: 'rest', face: 'polite', tag: ['0', 'DAYS', {appear: 0.15}]}]], banner: {text: 'HOW IS HE WALKING?', at: 'l2.end+0.5'}, sounds: [[0.15, 'thump'], ['l2:zero.', 'clack', 1.5], ['l2.end+0.5', 'toll']]},
   ],
 };

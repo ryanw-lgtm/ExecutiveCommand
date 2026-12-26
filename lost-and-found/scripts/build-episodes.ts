@@ -48,7 +48,7 @@ const compile = (s: any, words: Record<string, any>): any => {
   if (s.actors) out.actors = s.actors.map(([who, x, y, o = {}]: any) => {
     const {pose = 'rest', face = 'blank', looks, tag: g, walk, holdR, holdL, ...rest} = o;
     const hold = (h: any) => (Array.isArray(h) ? h.map(([t, use]: any) => ({t, use})) : h);
-    return {who, x, y, ...rest, poses: cues(pose), expressions: cues(face), ...(looks && {looks: cues(looks)}), ...(g && {tag: tag(g)}), ...(walk && {walk: {from: walk[0], t: walk[1], dur: walk[2]}}), ...(holdR && {holdR: hold(holdR)}), ...(holdL && {holdL: hold(holdL)})};
+    return {who, x, y, ...rest, poses: cues(pose), expressions: cues(face), ...(looks && {looks: cues(looks)}), ...(g && {tag: tag(g)}), ...(walk && {walk: {from: walk[0], t: walk[1], dur: walk[2], ...(walk[3] && {wait: true})}}), ...(holdR && {holdR: hold(holdR)}), ...(holdL && {holdL: hold(holdL)})};
   });
   if (s.props) out.props = s.props.map(([use, x, y, o = {}]: any) => ({use, x, y, ...o, ...(o.keys && {keys: o.keys.map(([t, k, dur]: any) => ({t, ...k, ...(dur && {dur})}))}), ...(o.throws && {throws: value(o.throws)}), ...(o.grips && {grips: value(o.grips)})}));
   if (s.sounds) out.sounds = s.sounds.map(([t, use, gain, dur]: any) => ({t, use, ...(gain !== undefined && {gain}), ...(dur && {dur})}));
@@ -74,6 +74,12 @@ for (const id of ids) {
   if (missed.length) throw new Error(`${id}: script lines never used: ${missed.join(', ')}`);
   fs.writeFileSync(`episodes/generated/${id}.json`, JSON.stringify(ep));
   const v = `episodes/generated/${id}.voice.json`;
+  // GUESS=1: made-up timings for lines not recorded yet, so the pictures can be checked. make-voices replaces them.
+  if (process.env.GUESS && !fs.existsSync(v)) fs.writeFileSync(v, JSON.stringify(Object.fromEntries(Object.entries(words).map(([w, l]: any) => {
+    let at = 0;
+    const list = l.text.split(/\s+/).map((x: string) => { const start = at; at += 0.12 + x.length * 0.045 + (/[.?!]$/.test(x) ? 0.3 : 0); return {w: x, start: +start.toFixed(2), end: +at.toFixed(2)}; });
+    return [w, {key: 'guess', file: '', dur: +at.toFixed(2), words: list, levels: Array.from({length: Math.ceil(at * 30)}, (_, i) => 0.4 + 0.4 * Math.sin(i))}];
+  }))));
   if (fs.existsSync(v)) {
     const {shots, duration} = buildTimeline(ep, JSON.parse(fs.readFileSync(v, 'utf8')), 30);
     console.log(`${id}: ${duration.toFixed(1)}s   ${shots.map((s: any) => `${s.id}@${s.from.toFixed(1)}`).join(' ')}`);

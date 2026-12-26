@@ -62,14 +62,14 @@ const held = (name: string | undefined, t: number): React.ReactNode => {
   switch (name) {
     case undefined: case 'plug': case 'ring': return undefined;
     case 'leash': return <g transform="translate(0 60) scale(.8)"><M.Leash /></g>;
-    case 'badge': return <g transform="translate(0 -20) scale(.8)"><M.Badge /></g>;
+    case 'badge': return <g transform="translate(-52 46) scale(.8)"><M.Badge /></g>;
     case 'keys': return <g transform="translate(0 -6) scale(.95)"><M.Keys swing={Math.sin(t * 5) * 16} /></g>;
     case 'cup': return <g transform="translate(0 50)"><M.Cup /></g>;
-    case 'pen': return <g transform="translate(-20 60) rotate(24) scale(.7)"><M.Pen /></g>;
+    case 'pen': return <g transform="translate(-70 80) rotate(-20) scale(.85)"><M.Pen /></g>;
     case 'umbrella': return <g transform="translate(0 160) scale(.85)"><M.Umbrella /></g>;
     case 'clipboard': return <g transform="translate(0 90) scale(.8)"><M.Clipboard /></g>;
     case 'tickets': return <g>{[-22, -4, 16].map((r) => <g key={r} transform={`rotate(${r}) translate(0 -60) scale(.8)`}><M.Ticket /></g>)}</g>;
-    case 'glove': return <g transform="translate(0 40) scale(.8)"><M.Glove /></g>;
+    case 'glove': return <g transform="translate(-60 90) scale(.85)"><M.Glove /></g>;
     case 'watch': return <g transform="translate(0 40) scale(.5)"><M.Watch t={t} /></g>;
     default: throw new Error(`Nobody knows how to hold "${name}"`);
   }
@@ -103,8 +103,8 @@ const LobbyPerson: React.FC<{a: Actor; shot: TimedShot; t: number; clock: number
         {/* A tag tucked behind whatever they are holding: only its string shows. */}
         {a.carry && drop < 0.5 && <path d="M-60 0 Q-34 120 0 236 M60 0 Q34 120 0 236" stroke="#d9b77c" strokeWidth={6} fill="none" />}
         {a.back && <g transform={`rotate(${swing(t + 3, [])} 0 0)`}><Lift h={10}><Paper d="M-120 74 L120 72 L174 120 L172 326 L-173 323 L-174 122Z" fill="#d9b276" edge={0.4} /></Lift></g>}
-        {a.badge && <g transform="translate(118 150) scale(.52)"><M.Badge /></g>}
         {a.vest && <M.Vest />}
+        {a.badge && !(a.tag?.initial && (a.tag.appearAt === undefined || t > a.tag.appearAt) && (a.tag.until === undefined || t < a.tag.until)) && <g transform="translate(80 112) scale(.5)"><M.Badge /></g>}
       </Person>
     </g>
   );
@@ -188,14 +188,14 @@ const Prop: React.FC<{p: any; shot: TimedShot; t: number; layer: 'item' | 'note'
 
 /** Dark at the edges of frame, warm in the middle. Lobby and close-ups. */
 const Gloom: React.FC<{warm?: boolean; k?: number}> = ({warm, k = 1}) => (
-  <g opacity={k}>
+  <g opacity={k} style={{mixBlendMode: 'multiply'}}>
     <defs>
       <radialGradient id="gloom" gradientUnits="userSpaceOnUse" cx={470} cy={760} r={1060}>
         <stop offset="0" stopColor="#fff8ea" /><stop offset=".4" stopColor={warm ? '#ffe9c2' : '#f2e2cf'} />
         <stop offset=".72" stopColor={warm ? '#a9a2bd' : '#8f98c6'} /><stop offset="1" stopColor="#3f4a86" />
       </radialGradient>
     </defs>
-    <rect width={1080} height={1920} fill="url(#gloom)" style={{mixBlendMode: 'multiply'}} />
+    <rect width={1080} height={1920} fill="url(#gloom)" />
   </g>
 );
 
@@ -221,7 +221,7 @@ const Shot: React.FC<{shot: TimedShot; t: number; clock: number; frame: number; 
     const d = dell && useActor(dell, shot, t);
     content = (
       <>
-        <Layer depth={0.72}><Wall /><Window t={world} /><Shelves bare={shot.bare} /><Sign /></Layer>
+        <Layer depth={0.72}><Wall /><Window t={world} /><Shelves bare={shot.bare} noMug={episodeFlags.noMug} /><Sign /></Layer>
         <Layer depth={1}>
           {draw(people.filter((a) => a.behind))}
           {d && <g transform={place(d.at)}><DellBody id="dell" pose={d.pose} expression={d.expression} t={world} blinks={blinksFor('dell', world + 1)} /></g>}
@@ -262,7 +262,7 @@ const Shot: React.FC<{shot: TimedShot; t: number; clock: number; frame: number; 
       </>
     );
   } else if (shot.set === 'tabletop') {
-    content = <><Layer depth={1}><Tabletop bare={shot.bare} />{items('item')}</Layer><Gloom warm /><Dark k={dark} /><Layer depth={1}>{items('note')}</Layer></>;
+    content = <><Layer depth={1}><Tabletop bare={shot.bare} noMug={episodeFlags.noMug} />{items('item')}</Layer><Gloom warm /><Dark k={dark} /><Layer depth={1}>{items('note')}</Layer></>;
   } else if (shot.set === 'wall' || shot.set === 'door') {
     content = <><Layer depth={0.8}>{shot.set === 'wall' ? <Wall /> : <g><rect x={-800} y={-800} width={2800} height={3600} fill="#a8553f" /><path d="M-800 300 H2000 M-800 1400 H2000" stroke="#8f4634" strokeWidth={30} /><rect x={820} y={-800} width={700} height={3600} fill="#6b4233" /></g>}</Layer><Layer depth={1}>{items('back')}{items('item')}</Layer><Gloom warm /><Dark k={dark} /><Layer depth={1}>{items('note')}</Layer></>;
   } else if (shot.set === 'mirror' && dell) {
@@ -347,10 +347,14 @@ const Shot: React.FC<{shot: TimedShot; t: number; clock: number; frame: number; 
   );
 };
 
+/** Set once per episode file: noMug takes Walt's mug off the shelf when the story has it elsewhere. */
+const episodeFlags = {noMug: false};
+
 export const Episode: React.FC<{episode: any; voice: VoiceBook; showSafeZones: boolean}> = ({episode, voice, showSafeZones}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const timeline = React.useMemo(() => buildTimeline(episode, voice, fps), [episode, voice, fps]);
+  episodeFlags.noMug = !!episode.noMug;
   const clock = frame / fps;
   const shot = [...timeline.shots].reverse().find((s) => clock >= s.from - 1e-6)!;
   const t = clock - shot.from;
