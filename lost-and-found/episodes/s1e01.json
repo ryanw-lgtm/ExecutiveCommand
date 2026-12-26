@@ -38,7 +38,7 @@
       "id": "3", "set": "tabletop", "tail": 0.35,
       "lines": [
         {"id": "s03a", "speaker": "DELL", "vo": true, "text": "One red boot. Soaking wet."},
-        {"id": "s03b", "speaker": "DELL", "vo": true, "gap": 0.15, "text": "Found at 6:10 AM."}
+        {"id": "s03b", "speaker": "DELL", "vo": true, "gap": 0.15, "text": "Found at 6:10 AM.", "say": "Found at six ten A.M."}
       ],
       "camera": [{"t": 0, "x": 455, "y": 820, "zoom": 1.0}, {"t": "s03a.end", "x": 445, "y": 850, "zoom": 1.08}, {"t": "s03b:Found+0.3", "x": 625, "y": 830, "zoom": 1.4}, {"t": "end", "x": 628, "y": 832, "zoom": 1.48}],
       "props": [
@@ -49,7 +49,7 @@
     },
     {
       "id": "4", "set": "lobby", "lead": 0.5, "tail": 0.7,
-      "lines": [{"id": "s04a", "speaker": "DELL", "vo": true, "text": "It was 1:10."}],
+      "lines": [{"id": "s04a", "speaker": "DELL", "vo": true, "text": "It was 1:10.", "say": "It was one ten."}],
       "camera": [{"t": 0, "x": -500, "y": 330, "zoom": 1.9}, {"t": "end", "x": -500, "y": 335, "zoom": 2.15}],
       "sounds": [{"t": 0.02, "use": "tick"}, {"t": 0.52, "use": "tock"}, {"t": 1.02, "use": "tick"}, {"t": 1.52, "use": "tock"}]
     },
@@ -189,7 +189,7 @@
       "id": "14", "set": "tabletop", "lead": 0.55, "tail": 0.3,
       "lines": [
         {"id": "s14a", "speaker": "DELL", "vo": true, "text": "Something hit the counter. A wedding ring."},
-        {"id": "s14b", "speaker": "DELL", "vo": true, "gap": 0.15, "text": "Found at 2 AM. In this building."}
+        {"id": "s14b", "speaker": "DELL", "vo": true, "gap": 0.15, "text": "Found at 2 AM. In this building.", "say": "Found at two A.M. In this building."}
       ],
       "camera": [{"t": 0, "x": 459, "y": 860, "zoom": 1.1}, {"t": "s14a.end", "x": 400, "y": 950, "zoom": 1.55}, {"t": "s14b:Found+0.35", "x": 540, "y": 850, "zoom": 1.18}, {"t": "end", "x": 542, "y": 850, "zoom": 1.24}],
       "props": [

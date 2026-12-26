@@ -4,3 +4,4 @@ out/
 models/
 public/s1e*.wav
 __pycache__/
+.venv-qwen/

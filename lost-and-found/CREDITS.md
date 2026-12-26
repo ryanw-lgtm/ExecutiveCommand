@@ -10,7 +10,9 @@ Every third-party or generated element used in the show.
 | Barlow Condensed (tags) | `@fontsource/barlow-condensed` | SIL OFL 1.1 | Yes |
 | Alfa Slab One (station sign) | `@fontsource/alfa-slab-one` | SIL OFL 1.1 | Yes |
 | Kalam (Walt's handwriting on item tags) | `@fontsource/kalam` | SIL OFL 1.1 | Yes |
-| Temporary voices: Dell (`am_michael`), Mom (`af_heart`) | [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), run locally | Apache 2.0 | Yes |
+| Dell's voice (`episodes/voices/dell.wav`) | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), run locally. Designed from a written description, not copied from a real person | Apache 2.0 | Yes |
+| Word timing check | `faster-whisper`, run locally | MIT | Yes |
+| Mom's temporary voice (`af_heart`) | [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), run locally | Apache 2.0 | Yes |
 | Pronunciation for the voices | `misaki`, `spaCy` | Apache 2.0, MIT | Yes |
 | Remotion 4.0.551 (renderer) | remotion.dev | Remotion Free License | Yes, as a solo creator. A company of more than 3 people would need a Company License. |
 

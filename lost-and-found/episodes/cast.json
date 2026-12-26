@@ -1,4 +1,4 @@
 {
-  "DELL": {"engine": "kokoro", "voice": "am_michael", "speed": 0.84},
+  "DELL": {"engine": "qwen", "voice": "dell", "speed": 0.9},
   "MOM": {"engine": "kokoro", "voice": "af_heart", "speed": 0.98}
 }

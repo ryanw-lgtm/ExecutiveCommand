@@ -21,13 +21,14 @@ const lines: Line[] = episode.shots.flatMap((s: any) => s.lines ?? []);
 for (const l of lines) {
   const c = {...cast[l.speaker], ...(l as any).voice};
   if (!c.engine) throw new Error(`${l.speaker} is not in episodes/cast.json`);
+  const say: string | undefined = (l as any).say;
   const rec = `recordings/${l.id}.wav`;
   const stamp = c.engine === 'recording' && fs.existsSync(rec) ? fs.statSync(rec).mtimeMs : 0;
-  const key = crypto.createHash('sha1').update(JSON.stringify([l.text, c, stamp])).digest('hex').slice(0, 12);
+  const key = crypto.createHash('sha1').update(JSON.stringify([l.text, c, stamp, ...(say ? [say] : [])])).digest('hex').slice(0, 12);
   const file = `voice/${ep}/${l.id}.wav`;
   if (old[l.id]?.key === key && fs.existsSync(`public/${file}`)) book[l.id] = old[l.id];
   else {
-    (todo[c.engine] ??= []).push({id: l.id, text: l.text, out: `public/${file}`, voice: c.voice, speed: c.speed ?? 1});
+    (todo[c.engine] ??= []).push({id: l.id, text: l.text, say, out: `public/${file}`, voice: c.voice, speed: c.speed ?? 1});
     book[l.id] = {key, file} as any;
   }
 }

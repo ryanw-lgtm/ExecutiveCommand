@@ -6,20 +6,25 @@ import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import type {Word} from '../../src/lib/timeline.ts';
 
-export type VoiceJob = {id: string; text: string; out: string; voice: string; speed: number};
+export type VoiceJob = {id: string; text: string; /** How to pronounce it, when that differs from the caption. */ say?: string; out: string; voice: string; speed: number};
 /** Writes each job's WAV to job.out and returns word times. */
 export type VoiceEngine = (jobs: VoiceJob[]) => Record<string, Word[]>;
 
-const kokoro: VoiceEngine = (jobs) => {
-  const python = '.venv/bin/python';
-  if (!fs.existsSync(python)) throw new Error('Run scripts/voice/setup.sh first');
-  const out = execFileSync(python, ['scripts/voice/kokoro_engine.py'], {
+const local = (venv: string, script: string, setup: string): VoiceEngine => (jobs) => {
+  const python = `${venv}/bin/python`;
+  if (!fs.existsSync(python)) throw new Error(`Run scripts/voice/${setup} first`);
+  const out = execFileSync(python, [`scripts/voice/${script}`], {
     input: jobs.map((j) => JSON.stringify(j)).join('\n'),
     stdio: ['pipe', 'pipe', 'inherit'],
   }).toString();
   const rows = out.trim().split('\n').map((l) => JSON.parse(l));
   return Object.fromEntries(jobs.map((j, i) => [j.id, rows[i].words]));
 };
+
+/** Quick, clear, plain reading. */
+const kokoro = local('.venv', 'kokoro_engine.py', 'setup.sh');
+/** Slower, acted. Uses the voices saved in episodes/voices. */
+const qwen = local('.venv-qwen', 'qwen_engine.py', 'setup-qwen.sh');
 
 /** Your own recordings: put them in recordings/<line id>.wav. Word times are estimated from word length. */
 const recording: VoiceEngine = (jobs) =>
@@ -37,4 +42,4 @@ const recording: VoiceEngine = (jobs) =>
     }),
   );
 
-export const engines: Record<string, VoiceEngine> = {kokoro, recording};
+export const engines: Record<string, VoiceEngine> = {kokoro, qwen, recording};

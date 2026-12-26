@@ -8,7 +8,8 @@ Status: **Phase 2, Episode 1 animatic.**
 ```bash
 npm install
 npm run assets             # regenerate paper grain and style test sound
-scripts/voice/setup.sh     # once: install the free local voices (about 700 MB)
+scripts/voice/setup.sh     # once: install the plain local voices (about 700 MB)
+scripts/voice/setup-qwen.sh  # once: install the acted local voices, used by Dell (about 11 GB)
 npm run stills             # quick look: a still every 3 seconds, no full render
 npm run render:animatic    # voices, sound mix, then out/s1e01-animatic.mp4 at 720x1280
 npm run studio             # preview in the browser
@@ -20,6 +21,7 @@ npm run check-stills -- out/style-test.mp4 0.5   # stills, with app-button areas
 |---|---|
 | `episodes/s1e01.json` | The whole episode: shots, dialogue, poses, camera, tag changes, sounds |
 | `episodes/cast.json` | Which voice each character uses |
+| `episodes/voices/` | Designed voices, with the direction that made them |
 | `recordings/` | Your own voice takes, named by line, such as `s01a.wav` |
 | `src/lib` | Paper pieces, camera with depth, easing, split-flap timing |
 | `src/puppet` | Dell's rig, everyone else in `designs.tsx`, shared poses and expressions in `poses.ts` |
