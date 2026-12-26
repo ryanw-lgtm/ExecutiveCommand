@@ -11,7 +11,7 @@ const COVERS: Record<string, [string, number, string]> = {
   s1e02: ['7', 3.8, 'DO I TELL HIM?'],
   s1e03: ['1', 2.4, "HE CAN'T HEAR ME"],
   s1e04: ['1', 1.9, 'YOU DIE TONIGHT'],
-  s1e05: ['1', 3.0, "WHERE'S MY NUMBER?"],
+  s1e05: ['1', 3.45, "WHERE'S MY NUMBER?"],
   s1e06: ['7', 0.8, 'EVERYBODY OFF'],
   s1e07: ['3', 1.0, 'STAY OFF THE TRAIL'],
   s1e08: ['1', 0.8, "IT'S STILL HOT"],
