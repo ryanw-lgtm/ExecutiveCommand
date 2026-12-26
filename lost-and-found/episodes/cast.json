@@ -4,5 +4,11 @@
   "GIRL": {"engine": "qwen", "voice": "girl"},
   "JUNE": {"engine": "qwen", "voice": "june"},
   "WALT": {"engine": "qwen", "voice": "walt"},
-  "GRAY COAT": {"engine": "qwen", "voice": "graycoat"}
+  "GRAYCOAT": {"engine": "qwen", "voice": "graycoat", "speed": 0.94},
+  "VERA": {"engine": "qwen", "voice": "vera"},
+  "HANK": {"engine": "qwen", "voice": "hank"},
+  "THEO": {"engine": "qwen", "voice": "theo"},
+  "OTIS": {"engine": "qwen", "voice": "otis"},
+  "CAL": {"engine": "qwen", "voice": "cal"},
+  "NORA": {"engine": "qwen", "voice": "nora"}
 }

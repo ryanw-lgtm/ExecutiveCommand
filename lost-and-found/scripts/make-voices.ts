@@ -5,11 +5,11 @@ import {LEVEL_RATE} from '../src/lib/timeline.ts';
 import type {Line, VoiceBook} from '../src/lib/timeline.ts';
 import {engines} from './voice/engines.ts';
 import type {VoiceJob} from './voice/engines.ts';
+import {readScript} from './script.ts';
 import {readWav} from './wav.ts';
 
 process.chdir(new URL('..', import.meta.url).pathname);
 const ep = process.argv[2] ?? 's1e01';
-const episode = JSON.parse(fs.readFileSync(`episodes/${ep}.json`, 'utf8'));
 const cast = JSON.parse(fs.readFileSync('episodes/cast.json', 'utf8'));
 const bookFile = `episodes/generated/${ep}.voice.json`;
 const old: Record<string, any> = fs.existsSync(bookFile) ? JSON.parse(fs.readFileSync(bookFile, 'utf8')) : {};
@@ -17,7 +17,7 @@ fs.mkdirSync(`public/voice/${ep}`, {recursive: true});
 
 const book: VoiceBook & Record<string, any> = {};
 const todo: Record<string, VoiceJob[]> = {};
-const lines: Line[] = episode.shots.flatMap((s: any) => s.lines ?? []);
+const lines: Line[] = Object.values(readScript(ep));
 for (const l of lines) {
   const c = {...cast[l.speaker], ...(l as any).voice};
   if (!c.engine) throw new Error(`${l.speaker} is not in episodes/cast.json`);

@@ -52,20 +52,47 @@
     "file": "vera.wav",
     "text": "I have been married fifty-one years, young man. If I had lost my ring, I believe I would have noticed. Now, when is this bus?",
     "direction": "Black American woman in her late seventies, rich low contralto voice, dignified, proud and wry, measured church-lady cadence, does not suffer fools. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "e4404c585e313daae65cf723dc3903dabac26c381171e9d089b7d6b790a43b90"
   },
   "hank": {
     "who": "Hank, Episode 2 (duffel bag)",
     "file": "hank.wav",
     "text": "Nope. It's right here. See? Hasn't come off since the wedding. Couldn't get it off if I tried. Why, what do you know?",
     "direction": "Big American man of about fifty, booming rough bass voice, gruff blue-collar northern Midwest accent, blunt and guarded, loud but good natured. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "a05a75c929c28d27214947a90a862b0a331075fd2a2eed1dd9e6efc99e97ebd7"
   },
   "theo": {
     "who": "Theo, Episode 2 (newspaper)",
     "file": "theo.wav",
     "text": "My ring? Why, did somebody say something? It's fine. I'm fine. I've only been married since Saturday.",
     "direction": "American man of about twenty-five, light tenor voice, nervous and bookish, talks too quickly, trips over his thoughts, eager to please, pitch jumps up when anxious. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "ac55117c82f0ae403826634429e04bb89f0c23b0f6d3078181eeae073b86c0e0"
+  },
+  "otis": {
+    "who": "Otis, Episode 3 (hearing aid)",
+    "file": "otis.wav",
+    "text": "You don't have to flash the lights, son. I'm deaf, not blind. That's my good hat out there, and I was going to get it.",
+    "direction": "American man of eighty, loud cheerful cracked tenor voice, a hard-of-hearing old farmer who talks a bit too loud, amused and stubborn. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "84521265c2df6fc7f50df28dda06029144b2a0ad0e740e1488c3fba5e894fa60"
+  },
+  "cal": {
+    "who": "Cal, Episode 7 (dog owner)",
+    "file": "cal.wav",
+    "text": "Morning! Is it morning? Come on, Gary. We've walked that trail a hundred times. He knows it better than I do.",
+    "direction": "American man of about thirty-five, sunny easygoing baritone, outdoorsy, always half laughing, talks to strangers like old friends. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "69e9ead1e9641b88a89c529d8c30bfc7fcc5296ea79099f237e265a218516ed9"
+  },
+  "nora": {
+    "who": "Nora, Episode 9 (traveler)",
+    "file": "nora.wav",
+    "text": "Is something wrong? I'm only waiting for the early bus. My sister thinks I'm coming tomorrow. I wanted to surprise her.",
+    "direction": "American woman of about thirty, soft clear mezzo voice, thoughtful, polite, a little tired from travelling, warm. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "3aeb4fbfbe6c1f00867175035e6ec8caaa53ac45f3ee3c2499e7b8465c02facd"
   }
 }
