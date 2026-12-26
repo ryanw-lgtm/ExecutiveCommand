@@ -23,10 +23,12 @@ const dir = `out/.stills-${id}`;
 fs.rmSync(dir, {recursive: true, force: true});
 fs.mkdirSync(dir, {recursive: true});
 let next = 0;
-await Promise.all(Array.from({length: 4}, async () => {
+await Promise.all(Array.from({length: Number(process.env.JOBS ?? 3)}, async () => {
   while (next < times.length) {
     const i = next++;
-    await renderStill({serveUrl, composition, inputProps, puppeteerInstance: browser, frame: Math.min(total - 1, Math.round(times[i] * composition.fps)), scale: 0.5, imageFormat: 'jpeg', jpegQuality: 90, logLevel: 'error', output: `${dir}/${String(i).padStart(3, '0')}.jpeg`});
+    for (let k = 0; ; k++) {
+      try { await renderStill({serveUrl, composition, inputProps, puppeteerInstance: browser, frame: Math.min(total - 1, Math.round(times[i] * composition.fps)), scale: 0.5, imageFormat: 'jpeg', jpegQuality: 90, logLevel: 'error', output: `${dir}/${String(i).padStart(3, '0')}.jpeg`}); break; } catch (e) { if (k === 2) throw new Error(`${times[i]}s: ${String(e).slice(0, 300)}`); }
+    }
   }
 }));
 await browser.close({silent: true});

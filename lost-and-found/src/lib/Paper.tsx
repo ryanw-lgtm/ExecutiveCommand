@@ -3,7 +3,7 @@ import {continueRender, delayRender, staticFile} from 'remotion';
 
 /** Shared SVG defs. Mount once per <svg>. */
 export const PaperDefs: React.FC = () => {
-  const href = staticFile('paper.png');
+  const href = staticFile('grain.png');
   const [handle] = useState(() => delayRender('paper texture and fonts'));
   useEffect(() => {
     const img = new Image();
@@ -35,7 +35,7 @@ export const Paper: React.FC<{d: string; fill: string; grain?: number; edge?: nu
 }) => (
   <g>
     <path d={d} fill={fill} />
-    <path d={d} fill="url(#paper)" opacity={grain} style={{mixBlendMode: 'multiply'}} />
+    <path d={d} fill="url(#paper)" fillOpacity={grain} />
     {edge > 0 && <path d={d} fill="none" stroke="#fff" strokeOpacity={edge} strokeWidth={1.6} />}
   </g>
 );

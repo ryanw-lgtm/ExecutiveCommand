@@ -1,4 +1,4 @@
-/** Generates public/paper.png: a tileable near-white paper grain, meant to be multiplied over flat colour. */
+/** Generates public/grain.png: a tileable paper grain, transparent black laid over flat colour. */
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 
@@ -30,8 +30,8 @@ for (let k = 0; k < 900; k++) {
   }
 }
 
-const raw = Buffer.alloc((N + 1) * N);
-for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) raw[y * (N + 1) + 1 + x] = Math.max(0, Math.min(255, 238 + px[y * N + x]));
+const raw = Buffer.alloc((2 * N + 1) * N);
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) raw[y * (2 * N + 1) + 2 + 2 * x] = 255 - Math.max(0, Math.min(255, 238 + px[y * N + x]));
 const chunk = (type: string, data: Buffer) => {
   const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
   const body = Buffer.concat([Buffer.from(type), data]);
@@ -39,7 +39,7 @@ const chunk = (type: string, data: Buffer) => {
   return Buffer.concat([len, body, crc]);
 };
 const ihdr = Buffer.alloc(13);
-ihdr.writeUInt32BE(N, 0); ihdr.writeUInt32BE(N, 4); ihdr[8] = 8;
-fs.writeFileSync(new URL('../public/paper.png', import.meta.url), Buffer.concat([
+ihdr.writeUInt32BE(N, 0); ihdr.writeUInt32BE(N, 4); ihdr[8] = 8; ihdr[9] = 4; // grey + alpha: black grain at the strength a multiply would give
+fs.writeFileSync(new URL('../public/grain.png', import.meta.url), Buffer.concat([
   Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, {level: 9})), chunk('IEND', Buffer.alloc(0)),
 ]));

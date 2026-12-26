@@ -3,37 +3,30 @@
 A small paper-cutout animation studio (TypeScript, Remotion, FFmpeg) for a vertical series. It is
 separate from the game in the rest of this repository.
 
-Status: **Phase 2, Episode 1 animatic.**
+Start with `MORNING.md` for what's finished. `MASTER_PROMPT.md` is the brief, `CONTINUITY.md` the rules and numbers.
 
 ```bash
 npm install
-npm run assets             # regenerate paper grain and style test sound
-scripts/voice/setup.sh     # once: install the plain local voices (about 700 MB)
-scripts/voice/setup-qwen.sh  # once: install the acted local voices, used by Dell (about 11 GB)
-npm run stills             # quick look: a still every 3 seconds, no full render
-npm run render:animatic    # voices, sound mix, then out/s1e01-animatic.mp4 at 720x1280
-npm run studio             # preview in the browser
-npm run render:style-test  # out/style-test.mp4
-npm run check-stills -- out/style-test.mp4 0.5   # stills, with app-button areas shaded
+scripts/voice/setup-qwen.sh             # once: local voices, about 11 GB
+node scripts/make-voices.ts s1e01       # record lines that changed
+node scripts/build-episodes.ts          # check and compile every episode
+node scripts/stills.ts S1E01 every 3    # quick look, no render
+scripts/render.sh s1e01 final           # out/final/s1e01.mp4, 1080x1920, with checks
+scripts/render.sh s1e04 rough           # out/rough/s1e04.mp4, 540x960
+npm run studio                          # preview in the browser
 ```
 
 | Path | What it is |
 |---|---|
-| `episodes/s1e01.json` | The whole episode: shots, dialogue, poses, camera, tag changes, sounds |
-| `episodes/cast.json` | Which voice each character uses |
-| `episodes/voices/` | Designed voices, with the direction that made them |
-| `recordings/` | Your own voice takes, named by line, such as `s01a.wav` |
-| `src/lib` | Paper pieces, camera with depth, easing, split-flap timing |
-| `src/puppet` | Dell's rig, everyone else in `designs.tsx`, shared poses and expressions in `poses.ts` |
-| `src/props` | Luggage tag and its flip number |
-| `src/scenes` | Sets, the episode player, on-screen text |
-| `scripts` | Voices, sound effects, mix, review stills |
+| `scripts/s1e01.md` | The script. The only place spoken words are written |
+| `episodes/s1e01.ts` | The shot list: sets, poses, camera, tag changes, props, sounds |
+| `episodes/generated/` | Built from the two above. Don't edit |
+| `episodes/cast.json`, `episodes/voices/` | Which voice each character uses |
+| `src/puppet`, `src/props`, `src/scenes` | Characters, objects, sets |
+| `scripts/sfx.ts`, `scripts/music.ts` | Every sound and the score |
 
-## Timing
-
-Times in an episode file are seconds from the start of the shot, or are pinned to speech: `"s11a:jumped"` is when that
-word starts, `"s11a.end+0.2"` is just after the line, `"end-0.5"` is before the cut. Change a voice and the cuts, camera,
-captions and sounds all move with it.
+Times in a shot list are seconds from the start of the shot, or pinned to speech: `'s11a:jumped'` is when that word
+starts, `'s11a.end+0.2'` is just after the line, `'end-0.5'` is before the cut. Change a line and everything moves with it.
 
 ## Changing voices
 

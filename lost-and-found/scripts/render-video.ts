@@ -14,7 +14,7 @@ fs.mkdirSync(dir, {recursive: true});
 const serveUrl = await bundle({entryPoint: `${process.cwd()}/src/index.ts`, outDir: `${process.cwd()}/${dir}/bundle`});
 const composition = await selectComposition({serveUrl, id, inputProps: {}, ...common});
 const total = composition.durationInFrames;
-const SIZE = 240;
+const SIZE = 120;
 const parts = Array.from({length: Math.ceil(total / SIZE)}, (_, i) => [i * SIZE, Math.min(total, (i + 1) * SIZE) - 1] as [number, number]);
 const files: string[] = [];
 for (const [i, frameRange] of parts.entries()) {

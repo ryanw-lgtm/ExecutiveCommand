@@ -5,13 +5,9 @@
   "scripts": {
     "assets": "node scripts/make-paper.ts && node scripts/make-style-test-audio.ts",
     "studio": "remotion studio src/index.ts",
-    "render:style-test": "remotion render src/index.ts StyleTest out/style-test.mp4",
-    "check-stills": "node scripts/contact-sheet.ts",
     "typecheck": "tsc --noEmit",
-    "voices": "node scripts/make-voices.ts s1e01",
-    "audio": "node scripts/mix-audio.ts s1e01",
-    "stills": "node scripts/stills.ts S1E01 every 3",
-    "render:animatic": "npm run -s voices && npm run -s audio && remotion render src/index.ts S1E01 out/s1e01-animatic.mp4 --scale=0.6666666666666666 --crf=20"
+    "episodes": "node scripts/build-episodes.ts",
+    "render": "scripts/render.sh"
   },
   "dependencies": {
     "@fontsource/alfa-slab-one": "6.0.0",

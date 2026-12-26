@@ -47,9 +47,24 @@ def pace(x, sr, speed):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
-# How recognition may spell a word that was said correctly.
-SAME = {"canceled": "cancelled", "29,000": "twenty-nine thousand", "29": "twenty-nine", ",000": "thousand", "000": "thousand"}
-clean = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+SAME = {"canceled": "cancelled", ",000": "thousand", "000": "thousand"}
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def spell(n):
+    if n >= 1000:
+        return spell(n // 1000) + "thousand" + (spell(n % 1000) if n % 1000 else "")
+    if n >= 100:
+        return spell(n // 100) + "hundred" + (spell(n % 100) if n % 100 else "")
+    return ONES[n] if n < 20 else TENS[n // 10] + (ONES[n % 10] if n % 10 else "")
+
+
+def clean(word):
+    """Letters only, with numbers spelled out, so 14 and fourteen are the same word."""
+    word = re.sub(r"(?<=\d),(?=\d{3})", "", word.lower())
+    word = re.sub(r"\d+", lambda m: spell(int(m.group())), word)
+    return re.sub(r"[^a-z]", "", word)
 
 
 def words_of(heard, text, dur):

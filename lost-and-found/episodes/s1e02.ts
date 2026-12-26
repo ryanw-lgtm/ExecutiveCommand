@@ -28,7 +28,7 @@ export default {
       props: [['clipboard', 590, 1462, {scale: 0.72, rot: 6, pages: 3}]], sounds: [[0.15, 'paper'], [0.45, 'thump'], ['g2:Him.', 'toll']]},
     {id: '8', set: 'split', music: 'hold', lead: 0.15, tail: 1.6, lines: ['h1', 'h2+0.2'], camera: [[0, 459, 800, 1]],
       top: {set: 'lobby', camera: [[0, 459, 890, 1.15], ['end', 459, 895, 1.4]], actors: [['theo', 459, 800, {pose: 'rest', face: [[0, 'tired'], ['h2:And', 'soft']], tag: ['4', 'MINUTES', {kick: 0, amp: 12}, {kick: 'h1:he', amp: 7}]}]]},
-      bottom: {set: 'mirror', camera: [[0, 459, 905, 1.1], ['end', 459, 915, 1.34]], actors: [['dell', 460, 820, {pose: 'hangDown', face: [[0, 'lookDown'], ['h2:And', 'dread']], tag: ['6,000', 'DAYS', {kick: 0, amp: -12}, {kick: 'h2:lose', amp: 9}]}]]},
+      bottom: {set: 'mirror', camera: [[0, 459, 800, 1.02], ['end', 459, 815, 1.18]], actors: [['dell', 460, 820, {pose: 'hangDown', face: [[0, 'lookDown'], ['h2:And', 'dread']], tag: ['6,000', 'DAYS', {kick: 0, amp: -12}, {kick: 'h2:lose', amp: 9}]}]]},
       sounds: [[0, 'freeze'], ['h2.end+0.1', 'tick', 1.5], ['h2.end+0.6', 'tick', 1.5], ['h2.end+1.1', 'tick', 1.5], [0.2, 'riser', 1, 6]]},
     {id: '9', set: 'lobby', music: 'odd', staff: [[0, 0.5]], lead: 0.3, tail: 0.7, lines: ['i1', 'i2+0.2', 'i3+0.35'], camera: [[0, -1120, 960, 1.0], ['i2:How', -1190, 960, 1.18], ['i2.end+0.1', -900, 960, 1.18], ['end', -900, 955, 1.25]],
       actors: [['theo', -1190, 800, {full: true, scale: 0.94, pose: [[0, 'reach'], ['i1:missed', 'rest']], face: [[0, 'tired'], ['i1:missed', 'puzzled'], ['i3:How', 'worried']], tag: ['3', 'MINUTES', {until: 'i3:How'}]}], ['dell', -760, 790, {scale: 0.96, full: true, holdL: 'clipboard', pose: [[0, 'holdBoth']], face: [[0, 'deadpan'], ['i3:How', 'suspicious']]}]], sounds: [[0, 'step'], ['i1:Sir.', 'paper']]},
@@ -44,6 +44,6 @@ export default {
     {id: '12', set: 'lobby', music: 'dread', signOff: {t: -1}, clock: {h: 2, m: 6}, lead: 1.3, tail: 0.3, lines: ['l1'], door: [[0.1, 1]], camera: [[0, -500, 980, 0.95], ['l1:Good', -500, 900, 1.25], ['end', -500, 900, 1.4]],
       actors: [['graycoat', -500, 910, {full: true, scale: 0.86, pose: 'rest', face: [[0, 'blank'], ['l1:Anything', 'polite']]}]], sounds: [[0.05, 'door'], [0.1, 'gust', 1.3]]},
     {id: '13', set: 'lobby', signOff: {t: -1}, door: [[-1, 1]], lead: 0.35, tail: 2.8, lines: ['l2'], camera: [[0, -500, 1010, 1.7], ['end', -500, 990, 1.9]],
-      actors: [['graycoat', -500, 910, {full: true, scale: 0.86, pose: 'rest', face: 'polite', tag: ['0', 'DAYS', {appear: 0.15}]}]], banner: {text: 'HOW IS HE WALKING?', at: 'l2.end+0.5'}, sounds: [[0.15, 'thump'], ['l2:zero.', 'clack', 1.5], ['l2.end+0.5', 'toll']]},
+      actors: [['graycoat', -500, 910, {full: true, scale: 0.86, pose: 'rest', face: 'polite', tag: ['0', 'DAYS', {appear: 0.15}]}]], banner: {text: 'HOW IS HE WALKING?', at: 'l2.end+0.5', y: 1330}, sounds: [[0.15, 'thump'], ['l2:zero.', 'clack', 1.5], ['l2.end+0.5', 'toll']]},
   ],
 };
