@@ -350,13 +350,15 @@ const Shot: React.FC<{shot: TimedShot; t: number; clock: number; frame: number; 
 /** Set once per episode file: noMug takes Walt's mug off the shelf when the story has it elsewhere. */
 const episodeFlags = {noMug: false};
 
-export const Episode: React.FC<{episode: any; voice: VoiceBook; showSafeZones: boolean}> = ({episode, voice, showSafeZones}) => {
+/** cover: text for a still cover. Hides captions and end cards. */
+export const Episode: React.FC<{episode: any; voice: VoiceBook; showSafeZones: boolean; cover?: string}> = ({episode, voice, showSafeZones, cover}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const timeline = React.useMemo(() => buildTimeline(episode, voice, fps), [episode, voice, fps]);
   episodeFlags.noMug = !!episode.noMug;
   const clock = frame / fps;
-  const shot = [...timeline.shots].reverse().find((s) => clock >= s.from - 1e-6)!;
+  const found = [...timeline.shots].reverse().find((s) => clock >= s.from - 1e-6)!;
+  const shot = cover ? {...found, banner: undefined, choice: undefined} : found;
   const t = clock - shot.from;
   return (
     <AbsoluteFill style={{backgroundColor: '#141d3f'}}>
@@ -364,9 +366,10 @@ export const Episode: React.FC<{episode: any; voice: VoiceBook; showSafeZones: b
       <svg viewBox="0 0 1080 1920" width="100%" height="100%">
         <PaperDefs />
         <Shot key={shot.id} shot={shot} t={t} clock={clock} frame={Math.round(t * fps)} fps={fps} />
+        {cover && <Banner text={cover} u={9} />}
         {showSafeZones && <SafeZones />}
       </svg>
-      <Captions lines={shot.lines} t={t} y={shot.captionY ?? CAPTION_Y} />
+      {!cover && <Captions lines={shot.lines} t={t} y={shot.captionY ?? CAPTION_Y} />}
     </AbsoluteFill>
   );
 };
