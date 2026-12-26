@@ -1,6 +1,6 @@
 import React from 'react';
-import {clamp} from '../lib/motion.ts';
 import {Lift, oval, Paper, rect} from '../lib/Paper.tsx';
+import {Arm, blinkAt, Eye, EyeSpec, Mouth} from './parts.tsx';
 import {Expression, Pose} from './types.ts';
 
 const C = {
@@ -9,76 +9,8 @@ const C = {
   shirt: '#e9dcc0', shirtDark: '#cdbb99', vest: '#3f6b58', vestDark: '#305445', brass: '#dba53f',
 };
 
-const limb = (len: number, a: number, b: number) =>
-  `M${-a} -6 Q0 ${-a} ${a} -4 L${b} ${len} Q0 ${len + b} ${-b} ${len}Z`;
-
-/** Two-bone arm: returns shoulder and elbow angles in degrees. */
-const solve = (dx: number, dy: number, l1: number, l2: number, bend: number) => {
-  const d = clamp(Math.hypot(dx, dy), 20, l1 + l2 - 1);
-  const base = Math.atan2(dy, dx) - Math.PI / 2;
-  const A = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
-  const B = Math.acos(clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1));
-  const deg = 180 / Math.PI;
-  return {a: (base + bend * A) * deg, b: bend * -(Math.PI - B) * deg};
-};
-
-const Arm: React.FC<{pose: Pose; side: -1 | 1}> = ({pose, side}) => {
-  const hand = side < 0 ? pose.handL : pose.handR;
-  const sx = side * 172 + pose.body.x;
-  const sy = 78 + pose.body.y;
-  const {a, b} = solve(hand.x - sx, hand.y - sy, 196, 176, side < 0 ? 1 : -1);
-  return (
-    <Lift h={9} transform={`translate(${sx} ${sy}) rotate(${a})`}>
-      <g transform={`translate(0 196) rotate(${b})`}>
-        <Paper d={limb(150, 31, 23)} fill={C.skinDark} />
-        <g transform={`translate(0 168) rotate(${-a - b + hand.rot}) scale(${side} 1)`}>
-          <Lift h={4}>
-            {/* resting mitten, thumb inward */}
-            <Paper d="M-58 -9 Q-50 -31 -18 -34 L24 -28 Q46 -20 45 6 Q44 27 20 29 L-42 28 Q-62 22 -58 -9Z" fill={C.skin} />
-            <path d="M-54 3 L-28 1 M-51 15 L-24 14" stroke={C.skinDark} strokeWidth={4} strokeLinecap="round" />
-            <Paper d="M-26 -30 Q-52 -54 -60 -40 Q-62 -26 -34 -13Z" fill={C.skin} />
-          </Lift>
-        </g>
-      </g>
-      <Paper d={limb(196, 50, 39)} fill={C.shirt} />
-      <g transform={`translate(0 196) rotate(${b * 0.6})`}>
-        <Lift h={4}><Paper d="M-44 -24 L44 -20 L41 20 L-41 17Z" fill={C.shirtDark} /></Lift>
-      </g>
-    </Lift>
-  );
-};
-
-const Eye: React.FC<{id: string; x: number; lid: number; e: Expression}> = ({id, x, lid, e}) => {
-  const rx = 36;
-  const ry = 30;
-  const top = -ry - 4 + lid * (ry * 2 + 6);
-  return (
-    <g transform={`translate(${x} -194)`}>
-      <path d={`M${-rx + 2} 26 Q0 58 ${rx - 2} 24 Q0 38 ${-rx + 2} 26Z`} fill={C.bag} />
-      <clipPath id={id}><path d={oval(0, 0, rx, ry)} /></clipPath>
-      <g clipPath={`url(#${id})`}>
-        <rect x={-rx} y={-ry} width={rx * 2} height={ry * 2} fill={C.eye} />
-        <g transform={`translate(${e.look.x * 16} ${e.look.y * 13}) scale(${e.pupil})`}>
-          <circle r={14.5} fill={C.iris} />
-          <circle cx={5} cy={-5} r={4} fill="#fff" />
-        </g>
-        <rect x={-rx} y={top - 80} width={rx * 2} height={86} fill="#1a1530" opacity={0.25} />
-        <path d={`M${-rx - 2} ${top - 90} H${rx + 2} V${top - 3} Q0 ${top + 7 - lid * 5} ${-rx - 2} ${top - 3}Z`} fill={C.skinDark} />
-        <path d={`M${-rx} 40 V${ry - e.lidLow * 34 + 4} Q0 ${ry - e.lidLow * 34 - 4} ${rx} ${ry - e.lidLow * 34 + 4} V40Z`} fill={C.skinDark} />
-      </g>
-    </g>
-  );
-};
-
-const mouthPath = (m: Expression['mouth']) => {
-  const w = 44 * m.width;
-  const k = -m.curve * 17;
-  const l = k - m.skew * 6;
-  const r = k + m.skew * 6;
-  const up = -k * 0.7 - m.open * 14 - 3;
-  const lo = -k * 0.7 + m.open * 44 + 4;
-  return `M${-w} ${l} Q0 ${up} ${w} ${r} Q${w * 0.7} ${lo} 0 ${lo} Q${-w * 0.7} ${lo} ${-w} ${l}Z`;
-};
+const EYE: EyeSpec = {x: 51, y: -194, rx: 36, ry: 30, iris: 14.5, white: C.eye, dark: C.iris, lid: C.skinDark, bag: C.bag};
+const ARM = {skin: C.skin, skinDark: C.skinDark, sleeve: C.shirt, cuff: C.shirtDark};
 
 const Head: React.FC<{id: string; e: Expression; blink: number}> = ({id, e, blink}) => (
   <Lift h={12}>
@@ -104,8 +36,8 @@ const Head: React.FC<{id: string; e: Expression; blink: number}> = ({id, e, blin
       <Paper d="M-120 -258 Q-140 -352 -62 -376 Q-6 -402 62 -380 Q136 -362 122 -258 Q104 -300 64 -309 L82 -322 Q24 -304 -28 -312 L-10 -324 Q-86 -314 -120 -258Z" fill={C.hair} />
       <path d="M-92 -324 Q-40 -366 34 -350 Q-34 -350 -78 -314Z" fill={C.grey} opacity={0.75} />
     </Lift>
-    <Eye id={`${id}-l`} x={-51} lid={Math.max(e.lidL, blink)} e={e} />
-    <Eye id={`${id}-r`} x={51} lid={Math.max(e.lidR, blink)} e={e} />
+    <Eye id={`${id}-l`} side={-1} s={EYE} lid={Math.max(e.lidL, blink)} e={e} />
+    <Eye id={`${id}-r`} side={1} s={EYE} lid={Math.max(e.lidR, blink)} e={e} />
     {/* brows */}
     <Lift h={3} transform={`translate(-53 ${-243 + e.browL.y}) rotate(${e.browL.rot})`}>
       <Paper d="M-41 6 Q-30 -13 34 -9 L38 8 Q-8 5 -41 6Z" fill={C.hair} />
@@ -117,14 +49,7 @@ const Head: React.FC<{id: string; e: Expression; blink: number}> = ({id, e, blin
     <Lift h={6}>
       <Paper d="M-11 -204 Q-2 -212 10 -204 L20 -166 Q38 -136 27 -121 Q4 -106 -22 -120 Q-34 -134 -14 -164Z" fill={C.nose} />
     </Lift>
-    <g transform="translate(2 -74)">
-      <clipPath id={`${id}-m`}><path d={mouthPath(e.mouth)} /></clipPath>
-      <path d={mouthPath(e.mouth)} fill="#4a2533" />
-      <g clipPath={`url(#${id}-m)`} opacity={clamp(e.mouth.open * 6)}>
-        <rect x={-34} y={-24} width={68} height={21} fill="#efe3cd" />
-        <ellipse cy={36} rx={26} ry={17} fill="#b5616a" />
-      </g>
-    </g>
+    <Mouth id={id} m={e.mouth} y={-74} />
   </Lift>
 );
 
@@ -151,9 +76,6 @@ const Torso: React.FC = () => (
   </Lift>
 );
 
-const blinkAt = (t: number, blinks: number[]) =>
-  blinks.reduce((m, b) => Math.max(m, clamp(1 - Math.abs(t - b) / 0.09)), 0);
-
 type Props = {id: string; pose: Pose; expression: Expression; t: number; blinks?: number[]; children?: React.ReactNode};
 
 /** Origin is the base of the neck. Children hang from the collar (the tag). */
@@ -171,6 +93,6 @@ export const DellBody: React.FC<Props> = ({id, pose, expression, t, blinks = [],
 };
 
 /** Separate so a counter can sit between the body and the arms. */
-export const DellArms: React.FC<{pose: Pose}> = ({pose}) => (
-  <g><Arm pose={pose} side={-1} /><Arm pose={pose} side={1} /></g>
+export const DellArms: React.FC<{pose: Pose; holdR?: React.ReactNode}> = ({pose, holdR}) => (
+  <g><Arm pose={pose} side={-1} c={ARM} /><Arm pose={pose} side={1} c={ARM} hold={holdR} /></g>
 );

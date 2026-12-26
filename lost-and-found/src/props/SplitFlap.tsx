@@ -1,5 +1,6 @@
 import React from 'react';
 import {cellState, FlapCell, FlapState} from '../lib/flap.ts';
+import {ease} from '../lib/motion.ts';
 
 const FACE = '#23263a';
 const INK = '#fbeecb';
@@ -35,13 +36,24 @@ const Cell: React.FC<{id: string; w: number; h: number; s: FlapState}> = ({id, w
 
 /** Centred on 0,0. */
 export const SplitFlap: React.FC<{id: string; cells: FlapCell[]; frame: number; width: number; height: number}> = ({
-  id, cells, frame, width, height,
+  id, cells, frame, width, height: base,
 }) => {
   const gap = 4;
   // A cell that only ever shows a comma is narrow.
-  const units = cells.map((c) => (c.char0 === ',' && c.steps.length === 0 ? 0.36 : 1));
-  const u = Math.min((width - gap * (cells.length - 1)) / units.reduce((a, b) => a + b, 0), height * 0.7);
-  const total = units.reduce((a, b) => a + b, 0) * u + gap * (cells.length - 1);
+  // Leading cells that start blank stay folded away until the number needs them.
+  const firstDigit = cells.findIndex((c) => c.char0 !== ' ');
+  const change = Math.min(...cells.flatMap((c) => c.steps.map((s) => s.start)));
+  const unfold = Number.isFinite(change) ? ease((frame - change + 5) / 8) : 0;
+  // One or two digits get bigger cards, and shrink as the board widens.
+  const few = cells.length - Math.max(0, firstDigit) <= 2;
+  const height = few ? base * (1.24 - 0.24 * unfold) : base;
+  const units = cells.map((c, i) => {
+    const comma = c.char0 === ',' || c.steps.some((s) => s.to === ',');
+    return (comma ? 0.36 : 1) * (i < firstDigit ? unfold : 1);
+  });
+  const u = Math.min((width - gap * (units.filter((v) => v > 0).length - 1)) / units.reduce((a, b) => a + b, 0), height * (few ? 0.86 - 0.16 * unfold : 0.7));
+  const shown = units.filter((v) => v > 0).length;
+  const total = units.reduce((a, b) => a + b, 0) * u + gap * (shown - 1);
   let x = -total / 2;
   return (
     <g>
@@ -49,7 +61,8 @@ export const SplitFlap: React.FC<{id: string; cells: FlapCell[]; frame: number; 
       {cells.map((c, i) => {
         const w = units[i] * u;
         const cx = x + w / 2;
-        x += w + gap;
+        if (units[i] > 0) x += w + gap;
+        if (w < 2) return null;
         return (
           <g key={i} transform={`translate(${cx} 0)`}>
             <Cell id={`${id}-${i}`} w={w} h={height} s={cellState(c, frame)} />

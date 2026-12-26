@@ -12,9 +12,9 @@ const DROP = 74;
  * side of the neck to the eyelet, and the tag swings a beat behind the string.
  */
 export const LuggageTag: React.FC<{
-  id: string; cells: FlapCell[]; frame: number; unit: string;
+  id: string; cells: FlapCell[]; frame: number; unit: string; unitFlip?: number;
   /** Degrees. */ angle: number; trail: number; spread?: number;
-}> = ({id, cells, frame, unit, angle, trail, spread = 62}) => {
+}> = ({id, cells, frame, unit, unitFlip = 1, angle, trail, spread = 62}) => {
   const r = (angle * Math.PI) / 180;
   const ex = -Math.sin(r) * DROP * 1.9;
   const ey = Math.cos(r) * DROP;
@@ -41,7 +41,7 @@ export const LuggageTag: React.FC<{
         <g transform={`translate(0 ${H * 0.475})`}>
           <SplitFlap id={id} cells={cells} frame={frame} width={W - 56} height={94} />
         </g>
-        <text y={H - 22} textAnchor="middle" fontFamily="Barlow Condensed" fontWeight={700} fontSize={52} letterSpacing={10} fill="#3a2a2c" dx={5}>
+        <text transform={`translate(0 ${H - 40}) scale(1 ${Math.max(0.05, unitFlip)})`} y={18} textAnchor="middle" fontFamily="Barlow Condensed" fontWeight={700} fontSize={52} letterSpacing={10} fill="#3a2a2c" dx={5}>
           {unit}
         </text>
       </Lift>

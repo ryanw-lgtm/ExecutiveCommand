@@ -7,12 +7,19 @@
     "studio": "remotion studio src/index.ts",
     "render:style-test": "remotion render src/index.ts StyleTest out/style-test.mp4",
     "check-stills": "node scripts/contact-sheet.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "voices": "node scripts/make-voices.ts s1e01",
+    "audio": "node scripts/mix-audio.ts s1e01",
+    "stills": "node scripts/stills.ts S1E01 every 3",
+    "render:animatic": "npm run -s voices && npm run -s audio && remotion render src/index.ts S1E01 out/s1e01-animatic.mp4 --scale=0.6666666666666666 --crf=20"
   },
   "dependencies": {
     "@fontsource/alfa-slab-one": "6.0.0",
     "@fontsource/barlow-condensed": "6.0.0",
+    "@fontsource/kalam": "6.0.0",
+    "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551"

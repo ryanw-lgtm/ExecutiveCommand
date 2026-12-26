@@ -7,6 +7,8 @@ export type Pose = {
   /** Hand targets relative to the neck. Elbows are solved. */
   handL: P & {rot: number};
   handR: P & {rot: number};
+  /** 0 to 1: how far the index finger is out. */
+  point: number;
 };
 
 export type Expression = {

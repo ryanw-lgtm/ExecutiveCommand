@@ -8,7 +8,7 @@ import {PaperDefs} from '../lib/Paper.tsx';
 import {SafeZones} from '../lib/SafeZones.tsx';
 import {LuggageTag} from '../props/LuggageTag.tsx';
 import {DellArms, DellBody} from '../puppet/Dell.tsx';
-import {dellExpressions, dellPoses} from '../puppet/dell.presets.ts';
+import {expressions as dellExpressions, poses as dellPoses} from '../puppet/poses.ts';
 import {Counter, Lamp, Light, Shelves, Sign, Wall, Window} from './Station.tsx';
 
 export const StyleTest: React.FC<{showSafeZones: boolean}> = ({showSafeZones}) => {

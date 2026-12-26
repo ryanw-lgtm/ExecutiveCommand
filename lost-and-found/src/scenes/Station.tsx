@@ -4,7 +4,7 @@ import {Lift, oval, Paper, rect, round} from '../lib/Paper.tsx';
 
 const WIN = {x: 34, y: 420, w: 262, h: 560};
 
-const pine = (x: number, y: number, s: number) =>
+export const pine = (x: number, y: number, s: number) =>
   `M${x} ${y - 150 * s} L${x + 34 * s} ${y - 92 * s} L${x + 20 * s} ${y - 94 * s} L${x + 50 * s} ${y - 44 * s} L${x + 28 * s} ${y - 47 * s} L${x + 62 * s} ${y} L${x - 60 * s} ${y} L${x - 28 * s} ${y - 46 * s} L${x - 48 * s} ${y - 42 * s} L${x - 20 * s} ${y - 94 * s} L${x - 33 * s} ${y - 90 * s}Z`;
 
 const Snow: React.FC<{t: number; layer: number}> = ({t, layer}) => (
@@ -154,6 +154,15 @@ export const Light: React.FC<{angle: number}> = ({angle}) => {
     </g>
   );
 };
+
+/** Foreground counter for shots looking out into the lobby. */
+export const CounterEdge: React.FC = () => (
+  <g>
+    <Lift h={-10}><Paper d="M-1600 1368 L3600 1368 L3600 1490 L-1600 1490Z" fill="#c68b56" /></Lift>
+    <Lift h={12}><Paper d={rect(-1600, 1482, 5200, 34)} fill="#dba56b" edge={0.35} /></Lift>
+    <Paper d={rect(-1600, 1512, 5200, 1200)} fill="#7a4a38" />
+  </g>
+);
 
 export const Counter: React.FC = () => (
   <g>

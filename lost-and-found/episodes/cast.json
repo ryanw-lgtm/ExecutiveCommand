@@ -1,0 +1,4 @@
+{
+  "DELL": {"engine": "kokoro", "voice": "am_michael", "speed": 0.84},
+  "MOM": {"engine": "kokoro", "voice": "af_heart", "speed": 0.98}
+}

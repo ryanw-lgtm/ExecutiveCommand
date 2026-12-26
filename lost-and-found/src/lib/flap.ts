@@ -50,7 +50,8 @@ export const flapCells = (initial: string, changes: FlapChange[], fps: number): 
       const n = DRUM.length;
       let count = (DRUM.indexOf(stop) - DRUM.indexOf(origin) + n) % n || (to === ' ' ? 0 : n);
       while (count + n <= wanted) count += n;
-      count = Math.min(count, wanted);
+      // Too far to walk, or so close it would sit still: join the drum part-way round instead.
+      if (count > wanted || (to !== ' ' && count < wanted * 0.5)) count = wanted;
       const chars: string[] = [];
       for (let k = count - 1; k >= 0; k--) chars.push(DRUM[(DRUM.indexOf(stop) - k + n * 9) % n]);
       if (to === ' ') chars.push(' ');

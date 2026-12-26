@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Paper, PaperDefs, rect} from '../lib/Paper.tsx';
 import {DellBody} from '../puppet/Dell.tsx';
-import {dellExpressions, dellPoses} from '../puppet/dell.presets.ts';
+import {expressions as dellExpressions, poses as dellPoses} from '../puppet/poses.ts';
 
 const cells: [string, string][] = [
   ['tired', 'counterRest'], ['deadpan', 'counterRest'], ['suspicious', 'counterRest'],
