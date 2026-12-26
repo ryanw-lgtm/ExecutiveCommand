@@ -64,7 +64,8 @@ def pace(x, sr, speed):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
-SAME = {"canceled": "cancelled", "29,000": "twenty-nine thousand"}
+# How recognition may spell a word that was said correctly.
+SAME = {"canceled": "cancelled", "29,000": "twenty-nine thousand", "29": "twenty-nine", ",000": "thousand", "000": "thousand"}
 clean = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
 
@@ -75,6 +76,8 @@ def words_of(heard, text, dur):
         raw = w.word.strip().lower()
         core = raw.strip(".,!?;:")
         c = clean(SAME.get(core, raw))
+        if core == "two" and "too" in clean(text):
+            c = "too"
         said += c
         times += [(w.start + (w.end - w.start) * i / len(c), w.start + (w.end - w.start) * (i + 1) / len(c)) for i in range(len(c))]
     script = text.split()
