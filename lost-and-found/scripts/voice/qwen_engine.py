@@ -3,6 +3,7 @@
 Every line is performed up to four times until speech recognition hears the right words and the take is not breathy.
 """
 import contextlib
+import hashlib
 import json
 import pathlib
 import sys
@@ -34,6 +35,9 @@ for row in sys.stdin:
     with contextlib.redirect_stdout(sys.stderr):
         v = job["voice"]
         if v not in prompts:
+            lock = book[v].get("locked")
+            if lock and hashlib.sha256((VOICES / book[v]["file"]).read_bytes()).hexdigest() != lock:
+                raise SystemExit(f'{v} is a locked voice, but its master clip has changed. Restore episodes/voices/{book[v]["file"]} from git.')
             prompts[v] = model.create_voice_clone_prompt(ref_audio=str(VOICES / book[v]["file"]), ref_text=book[v]["text"])
         best = None
         for take in range(TAKES):

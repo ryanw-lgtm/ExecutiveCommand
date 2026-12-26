@@ -1,7 +1,8 @@
 """Creates a master clip for every character in episodes/voices/voices.json that does not have one yet.
 
 That clip is the character's voice from then on: every line in every episode is performed from it.
-To redo a voice, change its direction and delete its .wav.
+An approved voice carries a "locked" checksum and cannot be replaced by accident.
+To redo one, remove its lock, change its direction and delete its .wav.
 """
 import contextlib
 import json
@@ -19,6 +20,9 @@ from takes import air, trim, words_of
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 VOICES = ROOT / "episodes" / "voices"
 book = json.loads((VOICES / "voices.json").read_text())
+missing = [k for k, v in book.items() if v.get("locked") and not (VOICES / v["file"]).exists()]
+if missing:
+    raise SystemExit(f"Locked voices are missing their master clips, restore them from git: {', '.join(missing)}")
 todo = [k for k, v in book.items() if not (VOICES / v["file"]).exists() and (len(sys.argv) < 2 or k in sys.argv[1:])]
 torch.set_num_threads(4)
 model = Qwen3TTSModel.from_pretrained(str(ROOT / "models/qwen/design"), device_map="cpu", dtype=torch.bfloat16, attn_implementation="sdpa")

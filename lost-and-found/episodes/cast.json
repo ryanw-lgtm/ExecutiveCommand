@@ -1,4 +1,8 @@
 {
   "DELL": {"engine": "qwen", "voice": "dell", "speed": 0.9},
-  "MOM": {"engine": "kokoro", "voice": "af_heart", "speed": 0.98}
+  "MOM": {"engine": "qwen", "voice": "mom"},
+  "GIRL": {"engine": "qwen", "voice": "girl"},
+  "JUNE": {"engine": "qwen", "voice": "june"},
+  "WALT": {"engine": "qwen", "voice": "walt"},
+  "GRAY COAT": {"engine": "qwen", "voice": "graycoat"}
 }

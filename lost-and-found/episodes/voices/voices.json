@@ -4,42 +4,48 @@
     "text": "I'm Dell. I run the lost and found. Tonight, something came in that nobody's lost yet. If I'm wrong, I ruin her trip. If I'm right, she never comes home.",
     "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
     "direction": "American man in his mid forties, low slightly gravelly baritone. Clear, solid chest voice with steady breath support, not breathy, not whispering. Worn out from years of night shifts, dry and understated. Conversational, like he is telling a true story to one person across a counter. Natural rhythm. Not an announcer.",
-    "who": "Dell"
+    "who": "Dell",
+    "locked": "60bd05be4ee1e76297d7bcd529a767c7bfea99a6cd5261a8e47b6927d4db2c85"
   },
   "mom": {
     "who": "Mom, Episode 1",
     "file": "mom.wav",
     "text": "Two for the lake bus. Grandpa's taking her ice fishing. That sign says it's on time. Is there something you're not telling me?",
     "direction": "American woman in her late thirties, warm medium-pitched voice, friendly and a little rushed, a practical small-town mother travelling late at night. Quick smile in the voice that turns doubtful and firm. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "87349227af69aac827829d8d4b6173c23001508e4d5e035c30b04f725b4315a9"
   },
   "girl": {
     "who": "The little girl, Episode 1",
     "file": "girl.wav",
     "text": "Grandpa says the fish are asleep under the ice. I'm going to wake one up. These are my lucky boots. I never take them off.",
     "direction": "Cheerful seven year old American girl, bright high voice, excited and matter-of-fact, speaks clearly in short happy bursts. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "e7123dff03e15a88b32e8ff34e9d7c064b959da3f21730fc8066076ef9e64f65"
   },
   "june": {
     "who": "June",
     "file": "june.wav",
     "text": "Last bus, Dell. You coming, or are you two moving in together, you and that lamp? You've been staring at my badge for a week. What did you see?",
     "direction": "American woman in her early forties, slightly husky alto with a grin in it, fast and playful, teasing, sharp and observant. A bus driver who talks to everybody. Lively, bouncing intonation. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "959f1b9b152a10723bf34469b2e1bdb7a793225c3b4e1abc3ab97352f2f2bd1d"
   },
   "walt": {
     "who": "Walt",
     "file": "walt.wav",
     "text": "I had your chair for nineteen winters. You think you're saving them. You're only moving the bill. Somebody has to write the tags, son.",
     "direction": "American man in his seventies, thin weathered tenor voice, dry and papery with age, slow and precise, gentle but unsettling, a slight rural lilt. Kind old teacher with a secret. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "c79bc171998ab799f2c9213e24ee22cc90cea767f8cef591d248465a6fe8a784"
   },
   "graycoat": {
     "who": "The Man in the Gray Coat",
     "file": "graycoat.wav",
     "text": "Good evening. Anything for me? No. Well. I'm in no hurry. I'll ask again tomorrow.",
     "direction": "Man of about sixty, smooth soft-spoken bass voice, extremely polite and formal, neutral refined American accent, even and unhurried, calm in a way that feels slightly wrong. Precise consonants, very little emotion. Clear, fully voiced, steady breath, not breathy, no sighing. Natural everyday conversation, not an announcer.",
-    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person."
+    "made": "Designed from a written description with Qwen3-TTS VoiceDesign. Not a copy of any real person.",
+    "locked": "145bd74e451d4f55d8e347445bc9175f6efde09e31dbe4ee16d8bde660227805"
   },
   "vera": {
     "who": "Vera, Episode 2 (handbag)",
