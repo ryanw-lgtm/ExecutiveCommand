@@ -9,7 +9,8 @@ const [id, out, scale = '1', crf = '18'] = process.argv.slice(2);
 const local = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium';
 const common = {browserExecutable: fs.existsSync(local) ? local : undefined, chromeMode: 'chrome-for-testing' as const, logLevel: 'error' as const};
 const dir = `out/.parts-${id}`;
-fs.rmSync(dir, {recursive: true, force: true});
+// RESUME=1 keeps the pieces a stopped render already finished. Only safe when nothing in the episode changed since.
+if (!process.env.RESUME) fs.rmSync(dir, {recursive: true, force: true});
 fs.mkdirSync(dir, {recursive: true});
 const serveUrl = await bundle({entryPoint: `${process.cwd()}/src/index.ts`, outDir: `${process.cwd()}/${dir}/bundle`});
 const composition = await selectComposition({serveUrl, id, inputProps: {}, ...common});
@@ -19,7 +20,7 @@ const parts = Array.from({length: Math.ceil(total / SIZE)}, (_, i) => [i * SIZE,
 const files: string[] = [];
 for (const [i, frameRange] of parts.entries()) {
   const file = `${dir}/${String(i).padStart(3, '0')}.mp4`;
-  for (let attempt = 1; ; attempt++) {
+  for (let attempt = 1; !(process.env.RESUME && fs.existsSync(file)); attempt++) {
     try {
       await renderMedia({serveUrl, composition, inputProps: {}, codec: 'h264', crf: Number(crf), scale: Number(scale), muted: true, frameRange, outputLocation: file, concurrency: attempt > 2 ? 1 : Number(process.env.JOBS ?? 2), imageFormat: 'jpeg', jpegQuality: 94, x264Preset: 'medium', ...common});
       break;
