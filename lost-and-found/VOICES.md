@@ -11,7 +11,7 @@ Every line in every episode is performed from a saved master clip in `episodes/v
 | Walt | `walt` | 1.00 | Approved, locked |
 | The Man in the Gray Coat | `graycoat` | 0.94 | Approved, locked (slowed 6% in episodes) |
 | Vera, Hank, Theo | `vera`, `hank`, `theo` | 1.00 | Locked under "all current voices" |
-| Otis (Ep 3), Cal (Ep 7), Nora (Ep 9) | `otis`, `cal`, `nora` | 1.00 | New, one episode each. **Not yet heard by you** |
+| Otis (Ep 3), Cal (Ep 7), Nora (Ep 9) | `otis`, `cal`, `nora` | 1.00 | Approved, locked |
 
 Take seeds: each line starts at seed 100 and moves up one per retry, at most four tries, until the words are right and the take is not breathy. The written direction for each voice is in `voices.json`.
 

@@ -28,7 +28,7 @@ Titles, captions, hashtags and pinned comments: `POSTING.md`. Nothing has been p
 ## Choices I made for you
 
 - **No separate rough versions of 4 to 10.** I checked them as still frames, then went straight to finished episodes.
-- **Three new guest voices:** Otis (Ep 3), Cal (Ep 7), Nora (Ep 9). You haven't heard these.
+- **Three new guest voices:** Otis (Ep 3), Cal (Ep 7), Nora (Ep 9). Approved and locked since.
 - **Two lines reworded because of how they came out.** Ep 5 "Everybody's did." sounded like "Everybody's dead.", so it is now "So did everybody else's." Ep 6 "No." came out garbled, so it is now "Not even a little."
 - **Four lines added.** Ep 8: "Eleven years, and you never noticed?" / "I thought it was a department." and "Gary doesn't growl." Ep 5: "All for the same minute."
 - **Longer pauses after jokes** in Eps 3, 7, 8 and 9, to reach your 65-second minimum.
@@ -42,5 +42,5 @@ Titles, captions, hashtags and pinned comments: `POSTING.md`. Nothing has been p
 ## What I need from you
 
 1. **Listen on your phone.** I can measure the sound and check the words, but I can't hear whether a joke lands.
-2. **Say yes or no to Otis, Cal and Nora.** A new voice means re-rendering only that episode.
+2. ~~Say yes or no to Otis, Cal and Nora.~~ Done: approved and locked.
 3. **Check the AI label.** I suggest turning it on for TikTok, because the voices sound real. The TikTok and YouTube help pages were blocked here, so this comes from search summaries. The links are in `POSTING.md`.
