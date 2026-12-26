@@ -10,6 +10,7 @@ import {EPISODES} from '../episodes/generated/index.ts';
 import {buildTimeline} from './lib/timeline.ts';
 import {DellSheet} from './scenes/DellSheet.tsx';
 import {Episode} from './scenes/Episode.tsx';
+import {Profile} from './scenes/Profile.tsx';
 import {StyleTest} from './scenes/StyleTest.tsx';
 
 const FPS = 30;
@@ -24,5 +25,6 @@ export const Root: React.FC = () => (
         defaultProps={{episode, voice, showSafeZones: false}} />
     ))}
     <Still id="DellSheet" component={DellSheet} width={1500} height={1240} />
+    <Still id="Profile" component={Profile} width={1080} height={1080} />
   </>
 );
