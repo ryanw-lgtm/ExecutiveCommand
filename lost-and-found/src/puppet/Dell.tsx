@@ -144,7 +144,7 @@ const Torso: React.FC = () => (
       <Paper d="M60 -24 L94 2 L60 60 L6 22Z" fill="#f3e8d0" />
     </Lift>
     {/* name badge */}
-    <Lift h={4} transform="translate(137 45) rotate(12) scale(.8)">
+    <Lift h={4} transform="translate(129 37) rotate(12) scale(.62)">
       <Paper d={rect(-41, -19, 82, 38, 1)} fill={C.brass} />
       <text textAnchor="middle" y={11} fontFamily="Barlow Condensed" fontWeight={700} fontSize={31} letterSpacing={3} fill="#33291f">DELL</text>
     </Lift>
