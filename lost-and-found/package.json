@@ -1,0 +1,25 @@
+{
+  "name": "lost-and-found",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/make-paper.ts && node scripts/make-style-test-audio.ts",
+    "studio": "remotion studio src/index.ts",
+    "render:style-test": "remotion render src/index.ts StyleTest out/style-test.mp4",
+    "check-stills": "node scripts/contact-sheet.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "6.0.0",
+    "@fontsource/barlow-condensed": "6.0.0",
+    "@remotion/cli": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "typescript": "5.9.3"
+  }
+}

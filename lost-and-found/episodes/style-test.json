@@ -1,0 +1,33 @@
+{
+  "id": "style-test",
+  "duration": 5,
+  "camera": [
+    {"t": 0, "x": 459, "y": 800, "zoom": 1.0},
+    {"t": 0.7, "x": 459, "y": 802, "zoom": 1.03},
+    {"t": 1.7, "x": 461, "y": 842, "zoom": 1.48},
+    {"t": 3.35, "x": 461, "y": 846, "zoom": 1.53},
+    {"t": 3.55, "x": 461, "y": 842, "zoom": 1.58},
+    {"t": 5, "x": 461, "y": 840, "zoom": 1.48}
+  ],
+  "dell": {
+    "poses": [
+      {"t": 0, "use": "counterRest"},
+      {"t": 0.85, "use": "lookDown", "dur": 0.4},
+      {"t": 3.36, "use": "recoil", "dur": 0.16},
+      {"t": 4.0, "use": "slump", "dur": 0.7}
+    ],
+    "expressions": [
+      {"t": 0, "use": "tired"},
+      {"t": 0.75, "use": "lookDown", "dur": 0.25},
+      {"t": 3.33, "use": "alarm", "dur": 0.13},
+      {"t": 4.05, "use": "dread", "dur": 0.4}
+    ],
+    "blinks": [0.45, 1.55, 3.98, 4.12]
+  },
+  "tag": {
+    "initial": "12,000",
+    "unit": "DAYS",
+    "changes": [{"at": 1.85, "to": "6,000", "spin": 1.45}],
+    "impulses": [{"t": 0.15, "amp": 7}, {"t": 1.85, "amp": -4}, {"t": 3.3, "amp": 9}]
+  }
+}
