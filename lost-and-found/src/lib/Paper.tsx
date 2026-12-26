@@ -14,6 +14,7 @@ export const PaperDefs: React.FC = () => {
       document.fonts.load('600 40px "Barlow Condensed"'),
       document.fonts.load('400 40px "Alfa Slab One"'),
       document.fonts.load('700 40px "Kalam"'),
+      document.fonts.load('400 40px "Patrick Hand"'),
     ]).then(() => continueRender(handle));
   }, [handle, href]);
   return (

@@ -25,7 +25,7 @@ export const chunkWords = (words: Word[]): Word[][] => {
 };
 
 const TORN = 'polygon(0.6% 6%, 22% 0, 51% 4%, 78% 1%, 99.4% 5%, 100% 93%, 76% 100%, 48% 96%, 21% 99%, 0 95%)';
-const COLOURS: Record<string, string> = {DELL: '#18213f', MOM: '#1d5a60'};
+const COLOURS: Record<string, string> = {DELL: '#18213f', MOM: '#1d5a60', JUNE: '#7a4a12', GRAYCOAT: '#4d5265', WALT: '#5b3f24', VERA: '#5f3468', HANK: '#8a4a1a', THEO: '#2f3f78', OTIS: '#2f5c46', CAL: '#a13f1f', NORA: '#8f2c48'};
 
 export const Captions: React.FC<{lines: TimedLine[]; t: number; y: number}> = ({lines, t, y}) => {
   const line = [...lines].reverse().find((l) => t >= l.start - 0.02);

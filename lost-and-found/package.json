@@ -17,6 +17,7 @@
     "@fontsource/alfa-slab-one": "6.0.0",
     "@fontsource/barlow-condensed": "6.0.0",
     "@fontsource/kalam": "6.0.0",
+    "@fontsource/patrick-hand": "^5.3.1",
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
     "@remotion/renderer": "4.0.551",

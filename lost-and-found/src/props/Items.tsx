@@ -26,7 +26,11 @@ export const Boot: React.FC<{t: number; drip?: boolean}> = ({t, drip}) => (
 );
 
 /** A found-item tag in Walt's handwriting. Eyelet near 0,0; string runs to the item. */
-export const Note: React.FC<{lines: string[]; string?: [number, number]; angle: number}> = ({lines, string, angle}) => (
+/** write: 0 to 1 while the words are being written. hand: whose handwriting. */
+export const Note: React.FC<{lines: string[]; string?: [number, number]; angle: number; write?: number; hand?: 'walt' | 'dell'; plain?: boolean}> = ({lines, string, angle, write = 1, hand = 'walt', plain}) => {
+  const total = lines.join('').length;
+  const shown = (i: number) => Math.max(0, Math.round(write * total) - lines.slice(0, i).join('').length);
+  return (
   <g>
     {string && (
       <path d={`M0 26 Q${string[0] * 0.55} ${Math.min(0, string[1]) - 40} ${string[0]} ${string[1]}`} fill="none" stroke="#d9b77c" strokeWidth={7} strokeLinecap="round" style={{filter: 'drop-shadow(-3px 6px 3px rgba(12,14,38,.4))'}} />
@@ -35,15 +39,15 @@ export const Note: React.FC<{lines: string[]; string?: [number, number]; angle: 
       <Paper d="M-130 0 L130 -3 L205 74 L202 442 L-203 438 L-205 76Z" fill="#eac588" edge={0.4} />
       <Paper d={oval(0, 40, 26, 26)} fill="#c5803e" /><circle cy={40} r={11} fill="#3a2a2c" />
       {lines.map((l, i) => {
-        const size = Math.min([66, 122, 74][i], 372 / (l.length * 0.63));
+        const size = Math.min((plain ? [88, 100, 88] : [66, 122, 74])[i], 372 / (l.length * 0.63));
         return (
-          <text key={i} y={[148, 268, 372][i]} textAnchor="middle" fontFamily="Kalam" fontWeight={700} fontSize={size} fill={i === 1 ? '#9c2b2b' : '#2d3560'} transform={`rotate(${[-1.5, 0.8, -1][i]})`}>{l}</text>
+          <text key={i} y={[148, 268, 372][i]} textAnchor="middle" fontFamily={hand === 'dell' ? 'Patrick Hand' : 'Kalam'} fontWeight={hand === 'dell' ? 400 : 700} fontSize={size} fill={i === 1 && !plain ? '#9c2b2b' : '#2d3560'} transform={`rotate(${[-1.5, 0.8, -1][i]})`}>{write >= 1 ? l : <>{l.slice(0, shown(i))}<tspan fill="none">{l.slice(shown(i))}</tspan></>}</text>
         );
       })}
-      <path d="M-150 292 Q-20 284 152 294" stroke="#9c2b2b" strokeWidth={5} fill="none" strokeLinecap="round" />
+      {!plain && write >= 1 && <path d="M-150 292 Q-20 284 152 294" stroke="#9c2b2b" strokeWidth={5} fill="none" strokeLinecap="round" />}
     </Lift>
   </g>
-);
+);};
 
 /** Drops, rings, and wobbles to rest. u is seconds since it hit the counter. */
 export const Ring: React.FC<{u: number}> = ({u}) => {

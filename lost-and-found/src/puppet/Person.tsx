@@ -6,7 +6,7 @@ import {Expression, Pose} from './types.ts';
 
 export const RED = '#d8322f';
 
-const Leg: React.FC<{side: -1 | 1; pants: string; boots: string; top: number; foot: number; lift: number}> = ({side, pants, boots, top, foot, lift}) => {
+export const Leg: React.FC<{side: -1 | 1; pants: string; boots: string; top: number; foot: number; lift: number}> = ({side, pants, boots, top, foot, lift}) => {
   const red = boots === 'red';
   const h = red ? 150 : 96;
   return (
@@ -25,8 +25,8 @@ const Leg: React.FC<{side: -1 | 1; pants: string; boots: string; top: number; fo
 /** Anyone who is not Dell. Origin is the base of the neck, like Dell's rig. */
 export const Person: React.FC<{
   id: string; who: string; pose: Pose; expression: Expression; t: number; blinks: number[];
-  stance?: 'none' | 'standing' | 'seated'; stride?: number; ringL?: boolean; carry?: React.ReactNode; children?: React.ReactNode;
-}> = ({id, who, pose, expression: e, t, blinks, stance = 'none', stride = 0, ringL, carry, children}) => {
+  stance?: 'none' | 'standing' | 'seated'; stride?: number; ringL?: boolean; inL?: React.ReactNode; inR?: React.ReactNode; carry?: React.ReactNode; children?: React.ReactNode;
+}> = ({id, who, pose, expression: e, t, blinks, stance = 'none', stride = 0, ringL, inL, inR, carry, children}) => {
   const d = designs[who];
   if (!d) throw new Error(`No character design "${who}"`);
   const breath = Math.sin(t * 2.1 + who.length) * 2.2;
@@ -71,8 +71,8 @@ export const Person: React.FC<{
         </g>
       </g>
       {carry}
-      <Arm pose={pose} side={-1} c={d.arm} ring={ringL} />
-      <Arm pose={pose} side={1} c={d.arm} />
+      <Arm pose={pose} side={-1} c={d.arm} ring={ringL} upright={inL} />
+      <Arm pose={pose} side={1} c={d.arm} upright={inR} />
     </g>
   );
 };

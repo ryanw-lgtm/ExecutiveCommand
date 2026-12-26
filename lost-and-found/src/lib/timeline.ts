@@ -34,7 +34,7 @@ const resolveTime = (v: string, lines: TimedLine[], dur: number): number => {
   return line.start + word.start + plus;
 };
 
-const TIME_KEYS = new Set(['t', 'at', 'freezeAt', 'appearAt', 'until']);
+const TIME_KEYS = new Set(['t', 'at', 'freezeAt', 'appearAt', 'until', 'cover', 'carryDrop', 'glint', 'vanish', 'showAt']);
 const resolveAll = (node: any, lines: TimedLine[], dur: number): any => {
   if (Array.isArray(node)) return node.map((n) => resolveAll(n, lines, dur));
   if (node === null || typeof node !== 'object') return node;

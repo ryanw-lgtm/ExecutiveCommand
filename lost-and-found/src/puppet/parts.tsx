@@ -20,7 +20,7 @@ const solve = (dx: number, dy: number, l1: number, l2: number, bend: number) => 
 
 export type ArmColors = {skin: string; skinDark: string; sleeve: string; cuff: string; mitten?: string; /** Coat sleeves reach the wrist. */ long?: boolean};
 /** hold: something in the hand, drawn behind the fingers. ring: a wedding band. */
-export const Arm: React.FC<{pose: Pose; side: -1 | 1; c: ArmColors; hold?: React.ReactNode; ring?: boolean}> = ({pose, side, c, hold, ring}) => {
+export const Arm: React.FC<{pose: Pose; side: -1 | 1; c: ArmColors; hold?: React.ReactNode; /** Like hold, but stays level however the hand turns. */ upright?: React.ReactNode; ring?: boolean}> = ({pose, side, c, hold, upright, ring}) => {
   const hand = side < 0 ? pose.handL : pose.handR;
   const sx = side * 172 + pose.body.x;
   const sy = 78 + pose.body.y;
@@ -31,7 +31,7 @@ export const Arm: React.FC<{pose: Pose; side: -1 | 1; c: ArmColors; hold?: React
         <Paper d={limb(150, c.long ? 38 : 31, c.long ? 31 : 23)} fill={c.skinDark} />
         {c.long && <Lift h={4}><Paper d="M-37 118 L37 118 L35 152 L-35 152Z" fill={c.cuff} /></Lift>}
         <g transform={`translate(0 168) rotate(${-a - b + hand.rot}) scale(${side} 1)`}>
-          {hold}
+          {upright ? <g transform={`scale(${side} 1) rotate(${-hand.rot})`}>{upright}</g> : hold}
           <Lift h={4}>
             {/* resting mitten, thumb inward */}
             <Paper d="M-58 -9 Q-50 -31 -18 -34 L24 -28 Q46 -20 45 6 Q44 27 20 29 L-42 28 Q-62 22 -58 -9Z" fill={c.mitten ?? c.skin} />

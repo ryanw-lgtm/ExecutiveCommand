@@ -19,7 +19,7 @@ const inputProps = {};
 const composition = await selectComposition({serveUrl, id, inputProps, puppeteerInstance: browser});
 const total = composition.durationInFrames;
 const times = mode === 'at' ? rest.map(Number) : Array.from({length: Math.ceil(total / composition.fps / Number(rest[0] ?? 3))}, (_, i) => i * Number(rest[0] ?? 3));
-const dir = 'out/.stills';
+const dir = `out/.stills-${id}`;
 fs.rmSync(dir, {recursive: true, force: true});
 fs.mkdirSync(dir, {recursive: true});
 let next = 0;
@@ -31,7 +31,7 @@ await Promise.all(Array.from({length: 4}, async () => {
 }));
 await browser.close({silent: true});
 const zones = 'drawbox=x=0:y=768:w=540:h=192:color=0xff2d6f@0.22:t=fill,drawbox=x=459:y=0:w=81:h=768:color=0xff2d6f@0.22:t=fill';
-for (const f of fs.readdirSync('out').filter((n) => /^stills-\d+\.jpg$/.test(n))) fs.rmSync(`out/${f}`);
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-start_number', '0', '-i', `${dir}/%03d.jpeg`, '-vf', `${zones},scale=400:-1,tile=5x2:padding=6`, '-q:v', '3', 'out/stills-%02d.jpg']);
+for (const f of fs.readdirSync('out').filter((n) => n.startsWith(`stills-${id}-`))) fs.rmSync(`out/${f}`);
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-start_number', '0', '-i', `${dir}/%03d.jpeg`, '-vf', `${zones},scale=330:-1,tile=6x2:padding=5`, '-q:v', '3', `out/stills-${id}-%02d.jpg`]);
 console.log(`${times.length} stills`);
 process.exit(0);

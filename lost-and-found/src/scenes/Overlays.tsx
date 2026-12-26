@@ -40,7 +40,7 @@ export const Banner: React.FC<{text: string; u: number; y?: number}> = ({text, u
     <g transform={`translate(459 ${y}) rotate(-2) scale(${Math.max(0.01, easeBack(u / 0.28))})`}>
       <Lift h={16}>
         <Paper d="M-400 -88 L396 -96 L402 88 L-396 94Z" fill="#ffcb45" edge={0.4} />
-        <text textAnchor="middle" y={36} fontFamily="Alfa Slab One" fontSize={100} textLength={720} lengthAdjust="spacingAndGlyphs" fill="#18213f">{text}</text>
+        <text textAnchor="middle" y={Math.min(36, 265 / (text.length * 0.735))} fontFamily="Alfa Slab One" fontSize={Math.min(100, 730 / (text.length * 0.735))} fill="#18213f">{text}</text>
       </Lift>
     </g>
   );

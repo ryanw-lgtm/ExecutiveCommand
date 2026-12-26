@@ -4,9 +4,9 @@ import {SnowField} from './Lobby.tsx';
 import {pine, Shelves, Wall} from './Station.tsx';
 
 /** The counter from close up, shelves out of focus behind. */
-export const Tabletop: React.FC = () => (
+export const Tabletop: React.FC<{bare?: boolean}> = ({bare}) => (
   <g>
-    <g style={{filter: 'blur(9px)'}} transform="translate(-140 -130) scale(1.15)"><Wall /><Shelves /></g>
+    <g style={{filter: 'blur(9px)'}} transform="translate(-140 -130) scale(1.15)"><Wall /><Shelves bare={bare} /></g>
     <Lift h={-14}><Paper d={rect(-600, 1000, 2400, 480)} fill="#c68b56" /></Lift>
     {[1050, 1120, 1210, 1330].map((y, i) => <path key={y} d={`M-600 ${y} L1800 ${y - 8 + i * 4}`} stroke="#a66f42" strokeWidth={5} opacity={0.5} />)}
     <Lift h={14}><Paper d={rect(-600, 1470, 2400, 60)} fill="#dba56b" edge={0.35} /></Lift>
@@ -15,9 +15,10 @@ export const Tabletop: React.FC = () => (
 );
 
 /** Night glass. Whatever is in children is the reflection. */
-export const Mirror: React.FC<{t: number; children: React.ReactNode}> = ({t, children}) => (
+export const Mirror: React.FC<{t: number; dawn?: number; children: React.ReactNode}> = ({t, dawn = 0, children}) => (
   <g>
     <Paper d={rect(-500, -500, 2100, 3000)} fill="#16224c" edge={0} />
+    <rect x={-500} y={-500} width={2100} height={3000} fill="#f0a56e" opacity={dawn * 0.75} />
     <Paper d="M-500 900 Q100 700 500 830 T1600 780 V2500 H-500Z" fill="#2b4076" />
     {[[60, 1.9], [860, 2.3], [250, 1.3], [700, 1.4]].map(([x, s]) => <Paper key={x} d={pine(x, 1010, s)} fill="#223566" />)}
     <Paper d="M-500 1010 Q200 930 640 1000 T1600 970 V2500 H-500Z" fill="#5c79b4" />

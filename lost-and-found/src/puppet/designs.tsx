@@ -1,5 +1,6 @@
 import React from 'react';
 import {Lift, oval, Paper, rect} from '../lib/Paper.tsx';
+import {makeMore} from './more.tsx';
 import {ArmColors, EyeSpec} from './parts.tsx';
 
 export type Design = {
@@ -149,4 +150,4 @@ const theo: Design = {
   legs: {pants: '#5a5566', boots: '#2d2833'},
 };
 
-export const designs: Record<string, Design> = {girl, mom, vera, hank, theo};
+export const designs: Record<string, Design> = {girl, mom, vera, hank, theo, ...makeMore(coat, glasses)};

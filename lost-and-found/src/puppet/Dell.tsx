@@ -93,6 +93,6 @@ export const DellBody: React.FC<Props> = ({id, pose, expression, t, blinks = [],
 };
 
 /** Separate so a counter can sit between the body and the arms. */
-export const DellArms: React.FC<{pose: Pose; holdR?: React.ReactNode}> = ({pose, holdR}) => (
-  <g><Arm pose={pose} side={-1} c={ARM} /><Arm pose={pose} side={1} c={ARM} hold={holdR} /></g>
+export const DellArms: React.FC<{pose: Pose; holdR?: React.ReactNode; inL?: React.ReactNode; inR?: React.ReactNode}> = ({pose, holdR, inL, inR}) => (
+  <g><Arm pose={pose} side={-1} c={ARM} upright={inL} /><Arm pose={pose} side={1} c={ARM} hold={holdR} upright={inR} /></g>
 );
